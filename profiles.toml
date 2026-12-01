@@ -371,15 +371,8 @@ exam = "reviewed"
 requires_tools = ["git", "netcat"]
 
 [playbooks."04-foothold/havoc"]
-exam = "outside-current-exam"
+exam = "reviewed"
 requires_tools = ["havoc", "git", "golang-go", "mingw-w64", "nasm", "cmake", "qtbase5-dev"]
-
-[[playbooks."04-foothold/havoc".restricted]]
-section = "*"
-label = "Not on the OSCP exam: Havoc is kept out as a safe reading; OffSec names Empire and Covenant as allowed C2 frameworks but does not name Havoc"
-reason = "The Exam FAQ explicitly allows Empire and Covenant, but neither official page names Havoc; this playbook is kept off the exam as its own safe reading."
-basis = "safe-reading"
-sources = ["exam-guide", "exam-faq"]
 
 [playbooks."04-foothold/kubernetes"]
 exam = "reviewed"
@@ -429,15 +422,8 @@ basis = "offsec"
 sources = ["exam-guide"]
 
 [playbooks."04-foothold/mythic"]
-exam = "outside-current-exam"
+exam = "reviewed"
 requires_tools = ["mythic", "docker", "git", "make", "apollo", "poseidon", "http"]
-
-[[playbooks."04-foothold/mythic".restricted]]
-section = "*"
-label = "Not on the OSCP exam: Mythic is kept out as a safe reading; OffSec names Empire and Covenant as allowed C2 frameworks but does not name Mythic"
-reason = "The Exam FAQ explicitly allows Empire and Covenant, but neither official page names Mythic; this playbook is kept off the exam as its own safe reading."
-basis = "safe-reading"
-sources = ["exam-guide", "exam-faq"]
 
 [playbooks."04-foothold/phishing-payloads"]
 exam = "reviewed"
@@ -477,15 +463,8 @@ basis = "safe-reading"
 sources = ["exam-guide"]
 
 [playbooks."04-foothold/sliver"]
-exam = "outside-current-exam"
+exam = "reviewed"
 requires_tools = ["sliver", "metasploit-framework"]
-
-[[playbooks."04-foothold/sliver".restricted]]
-section = "*"
-label = "Not on the OSCP exam: Sliver is kept out as a safe reading; OffSec names Empire and Covenant as allowed C2 frameworks but does not name Sliver"
-reason = "The Exam FAQ explicitly allows Empire and Covenant, but neither official page names Sliver; this playbook is kept off the exam as its own safe reading."
-basis = "safe-reading"
-sources = ["exam-guide", "exam-faq"]
 
 [playbooks."04-foothold/zookeeper"]
 exam = "reviewed"

@@ -1,7 +1,5 @@
 # Mythic
 
-- [ ] Not on the OSCP exam: Mythic is kept out as a safe reading; OffSec names Empire and Covenant as allowed C2 frameworks but does not name Mythic
-
 ## Install on Kali
 Mythic is not a pwn-shop package. Docker with the compose plugin is a prerequisite; check it before cloning:
 sudo docker version
