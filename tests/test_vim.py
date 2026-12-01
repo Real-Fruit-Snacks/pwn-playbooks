@@ -170,6 +170,7 @@ REAL = {
     "UserField": "username",
     "PassField": "password",
     "EdbID": "50808",
+    "C2Domain": "c2.corp.local",
 }
 
 
