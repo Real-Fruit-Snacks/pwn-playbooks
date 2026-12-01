@@ -1,6 +1,6 @@
 # pwn-playbooks Usage & Playbook Catalog
 
-Complete workflow, Kali dependencies, vim run-block guide, full catalog of all 132 playbooks, and release rules for pwn-playbooks.
+Complete workflow, Kali dependencies, vim run-block guide, full catalog of all 135 playbooks, and release rules for pwn-playbooks.
 
 ## Getting them
 
@@ -11,7 +11,7 @@ In pwn-broker 0.1.14 or later, they install like any tool, from [pwn-shop](https
 ```text
 forest/dc01 > tool install playbooks
 
-  ok    playbooks 2026.11.27.1 installed (132 playbooks)
+  ok    playbooks 2026.11.27.1 installed (135 playbooks)
   read  :Pb <name>      in the note window
   list  playbook list   at the prompt
 ```
@@ -146,13 +146,16 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `04-foothold/docker-api` | Docker API | `<TargetIP>` `<LPORT>` `<LHOST>` |
 | `04-foothold/file-transfer` | File transfer | `<LHOST>` `<File>` `<Username>` `<TargetIP>` `<LPORT>` |
 | `04-foothold/git-clone-rce` | Git clone RCE | `<LPORT>` `<LHOST>` |
+| `04-foothold/havoc` | Havoc | `<Username>` `<Password>` `<LHOST>` `<LPORT>` |
 | `04-foothold/kubernetes` | Kubernetes | `<TargetIP>` |
 | `04-foothold/metasploit` | Metasploit | `<Hostname>` `<TargetIP>` `<Port>` `<LPORT>` `<File>` `<Subnet>` `<CIDR>` `<InternalIP>` |
 | `04-foothold/msfvenom` | msfvenom payloads | `<LHOST>` `<LPORT>` `<Scheme>` `<WebHost>` |
+| `04-foothold/mythic` | Mythic | `<LHOST>` `<LPORT>` |
 | `04-foothold/phishing-payloads` | Phishing payloads | nothing |
 | `04-foothold/public-exploits` | Public exploits | `<TargetIP>` `<EdbID>` `<File>` `<Port>` `<LHOST>` `<LPORT>` |
 | `04-foothold/saltstack` | SaltStack | `<TargetIP>` `<LHOST>` |
 | `04-foothold/shells` | Reverse shells and upgrades | `<LPORT>` `<LHOST>` `<TargetIP>` |
+| `04-foothold/sliver` | Sliver | `<Username>` `<LHOST>` `<LPORT>` `<C2Domain>` `<PivotInternalIP>` `<InternalIP>` `<Port>` |
 | `04-foothold/zookeeper` | ZooKeeper and Exhibitor | `<TargetIP>` `<LPORT>` `<LHOST>` |
 | `05-passwords/brute-force` | Brute force | `<TargetIP>` `<Username>` `<Port>` `<Password>` |
 | `05-passwords/hash-cracking` | Hash cracking | `<File>` |

@@ -9,12 +9,12 @@ Playbooks for pwn-broker: read into the note, fill in, run
 
 ```text
 forest/dc01 > tool install playbooks
-  ok    playbooks 2026.11.27.1 installed (132 playbooks)
+  ok    playbooks 2026.11.27.1 installed (135 playbooks)
   read  :Pb <name>      in the note window
   list  playbook list   at the prompt
 ```
 
-- **132 focused Kali/HTB playbooks:** Organized by phase (`01-checklists` through `09-bof`), each written as the exact checks and commands run on a box.
+- **135 focused Kali/HTB playbooks:** Organized by phase (`01-checklists` through `09-bof`), each written as the exact checks and commands run on a box.
 - **Scoped vim fill-in:** `:Pb <name>` reads a playbook into [pwn-broker](https://github.com/Real-Fruit-Snacks/pwn-broker)'s note window with a vim run block that substitutes only that playbook's placeholders (`<TargetIP>`, `<Domain>`, etc.).
 - **Versioned like a tool:** Packaged in [pwn-shop](https://github.com/Real-Fruit-Snacks/pwn-shop) with SHA-256 checksums, validated by `build.py check` and real vim tests in CI, and removed cleanly at `finish`.
 - **Standalone compatible:** Unzip any [release](https://github.com/Real-Fruit-Snacks/pwn-playbooks/releases) and `:r playbooks/<phase>/<name>.md` in any vim session without `pwn-broker`.
@@ -22,7 +22,7 @@ forest/dc01 > tool install playbooks
 ## Documentation
 
 - [Project Page (pwn handbook)](https://real-fruit-snacks.github.io/pwn-playbooks/)
-- [Usage, Kali Dependencies, Vim Run Block & All 132 Playbooks](docs/PLAYBOOKS.md)
+- [Usage, Kali Dependencies, Vim Run Block & All 135 Playbooks](docs/PLAYBOOKS.md)
 - [Placeholder Reference](placeholders.toml) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 - [Issues](https://github.com/Real-Fruit-Snacks/pwn-playbooks/issues): questions and bug reports
 
