@@ -7,7 +7,7 @@ Mythic is not a pwn-shop package. Docker with the compose plugin is a prerequisi
 sudo docker version
 sudo docker compose version
 Use a VM with at least two CPUs and 4 GB of RAM, then:
-git clone https://github.com/its-a-feature/Mythic --depth 1 --single-branch
+git clone https://github.com/its-a-feature/Mythic
 cd Mythic
 git checkout 94fc3df4dbfe78c7e8208099d157f48c9723b5d8
 sudo make

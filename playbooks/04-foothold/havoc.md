@@ -1,7 +1,7 @@
 # Havoc
 
 - [ ] Not on the OSCP exam: Havoc is kept out as a safe reading; OffSec names Empire and Covenant as allowed C2 frameworks but does not name Havoc
-- [ ] Havoc's upstream repository was archived on 2026-02-20; this pins its final main revision, c84f7755a8b1c0f737576bdd3a0e982a296012f1
+- [ ] Havoc's upstream repository is archived and gets no fixes; this pins its final main revision, c84f7755a8b1c0f737576bdd3a0e982a296012f1
 
 ## Build on Kali
 Havoc is not a pwn-shop package. Clone and pin the reviewed source:
