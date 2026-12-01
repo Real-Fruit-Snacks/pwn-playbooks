@@ -1,5 +1,11 @@
 # Changelog
 
+## v2026.11.30
+
+- Three playbooks for command-and-control frameworks, in `04-foothold`: `sliver`, for Sliver v1.7.9 from pwn-shop's `sliver` package; `mythic`, for installing Mythic v3.4.0.62 by hand on Kali with Docker; and `havoc`, for building Havoc from its final, archived revision. Each covers listeners, payloads, callbacks and cleanup. They are reviewed for the OSCP exam: OffSec allows tools that do no restricted action, and names none of the three as restricted.
+- A new placeholder, `<C2Domain>`, for a DNS name I control for C2 callbacks.
+- The label check tells Meterpreter's `portfwd`, with `-l`, `-p` or `-r`, from Sliver's own `portfwd`, with `--bind` and `--remote`.
+
 ## v2026.11.27.1
 
 - The lateral movement playbook's Kerberos-only WinRM section uses `<Username>` and the target's full name, and connects with `evil-winrm -i <Hostname>.<Domain> -r <Domain> -S`: `-k` was evil-winrm's private-key option, and 5986 needs `-S`. Credentials from a new host point to the Windows credentials and DPAPI playbooks.

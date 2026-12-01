@@ -9,7 +9,7 @@ Playbooks for pwn-broker: read into the note, fill in, run
 
 ```text
 forest/dc01 > tool install playbooks
-  ok    playbooks 2026.11.27.1 installed (135 playbooks)
+  ok    playbooks 2026.11.30 installed (135 playbooks)
   read  :Pb <name>      in the note window
   list  playbook list   at the prompt
 ```
