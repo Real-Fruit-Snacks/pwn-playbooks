@@ -233,7 +233,8 @@ def command_label_problems(text, off_exam=frozenset()):
             prohibited = True
         if any(name in off_exam for name in _POINTER.findall(line)):
             prohibited = True
-        conditional = bool(re.match(r"^msfvenom\s+.*meterpreter|^portfwd\s+add\b", line, re.I))
+        # Meterpreter's portfwd, known by -l, -p or -r; Sliver has a portfwd of its own, with long options
+        conditional = bool(re.match(r"^msfvenom\s+.*meterpreter|^portfwd\s+add\b.*\s-[lpr]\s", line, re.I))
         if re.search(r"\bmsfconsole\b", line) or _MSF_MODULE.search(line):
             conditional = True
         if prohibited and not any(label.startswith(LABEL_PREFIXES[0]) for label in applicable):
@@ -367,3 +368,11 @@ def test_a_metasploit_module_needs_a_label_wherever_the_line_names_it(line):
     assert command_label_problems(text) == ["line 4: Metasploit step has no one-target label"]
     label = "- [ ] OSCP one-target limit: this Metasploit auxiliary module spends my one target, even if it fails\n"
     assert command_label_problems(text + label) == []
+
+
+def test_meterpreter_port_forward_needs_a_label_and_sliver_port_forward_does_not():
+    # Meterpreter's portfwd takes -l, -p and -r; Sliver's own portfwd takes --bind and --remote
+    meterpreter = "# Pivot\n\n## Forward\nportfwd add -l 3389 -p 3389 -r 10.10.10.5\n"
+    assert command_label_problems(meterpreter) == ["line 4: Metasploit step has no one-target label"]
+    sliver = "# Sliver\n\n## Forward\nportfwd add --bind 127.0.0.1:8080 --remote 10.10.10.5:445\n"
+    assert command_label_problems(sliver) == []
