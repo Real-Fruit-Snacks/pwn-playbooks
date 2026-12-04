@@ -1,6 +1,6 @@
 # pwn-playbooks Usage & Playbook Catalog
 
-Complete workflow, Kali dependencies, vim run-block guide, full catalog of all 135 playbooks, and release rules for pwn-playbooks.
+Complete workflow, Kali dependencies, vim run-block guide, full catalog of all 143 playbooks, and release rules for pwn-playbooks.
 
 ## Getting them
 
@@ -11,7 +11,7 @@ In pwn-broker 0.1.14 or later, they install like any tool, from [pwn-shop](https
 ```text
 forest/dc01 > tool install playbooks
 
-  ok    playbooks 2026.11.30 installed (135 playbooks)
+  ok    playbooks 2026.12.04 installed (143 playbooks)
   read  :Pb <name>      in the note window
   list  playbook list   at the prompt
 ```
@@ -24,7 +24,7 @@ The playbooks are written for a full Kali. Tools that pwn-shop packages are inst
 
 ```sh
 sudo apt install -y kali-linux-default
-sudo apt install -y seclists enum4linux-ng freerdp3-x11 rlwrap ntpsec-ntpdate default-mysql-client postgresql-client mingw-w64 odat rustscan katana dalfox arjun sstimap phpggc joomscan kubernetes-client awscli mosquitto-clients ike-scan
+sudo apt install -y seclists enum4linux-ng freerdp3-x11 rlwrap ntpsec-ntpdate default-mysql-client postgresql-client mingw-w64 odat rustscan katana dalfox arjun sstimap phpggc joomscan kubernetes-client awscli mosquitto-clients ike-scan shellter p7zip-full poppler-utils
 ```
 
 A tool that neither carries is installed by the playbook that uses it, with `pipx`, `git clone` or a pinned release, and a Windows tool that pwn-shop may not redistribute names where to get it.
@@ -42,7 +42,7 @@ A playbook in the note, here the SMB one cut short, reads:
 
 ```text
 ##########@@@@@@@@@@
-Playbook: SMB enumeration   02-enum/smb   2026.11.30
+Playbook: SMB enumeration   02-enum/smb   2026.12.04
 my
 /^\%>'yEND OF smb PLAYBOOK$
 mz
@@ -84,8 +84,10 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | Playbook | Title | Fill in |
 |---|---|---|
 | `01-checklists/ad` | AD checklist | `<DCIP>` `<Domain>` `<Username>` `<Password>` `<TargetIP>` |
+| `01-checklists/exam-report` | Exam evidence and report | nothing |
 | `01-checklists/standalone` | Standalone checklist | nothing |
 | `01-checklists/web` | Web checklist | `<Scheme>` `<WebHost>` `<Domain>` |
+| `02-enum/aws` | AWS enumeration | nothing |
 | `02-enum/cups` | CUPS and IPP enumeration | `<TargetIP>` `<LHOST>` |
 | `02-enum/dns` | DNS enumeration | `<Domain>` `<TargetIP>` |
 | `02-enum/ftp` | FTP enumeration | `<TargetIP>` `<Username>` `<Password>` `<Scheme>` `<WebHost>` |
@@ -109,6 +111,7 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `02-enum/tftp` | TFTP enumeration | `<TargetIP>` |
 | `02-enum/vuln-scan` | Vulnerability scanning | `<TargetIP>` `<Port>` `<Scheme>` `<WebHost>` `<EdbID>` |
 | `03-web/api` | APIs and JWTs | `<Scheme>` `<WebHost>` `<LHOST>` |
+| `03-web/auth-sessions` | Web authentication and sessions | `<Scheme>` `<WebHost>` `<LHOST>` |
 | `03-web/cmdi` | Command injection | `<Scheme>` `<WebHost>` `<Param>` `<LHOST>` `<LPORT>` |
 | `03-web/cors` | CORS misconfiguration | `<Scheme>` `<WebHost>` `<LPORT>` `<LHOST>` |
 | `03-web/deserialization` | Deserialization | `<LHOST>` `<LPORT>` |
@@ -132,17 +135,18 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `03-web/roundcube` | Roundcube | nothing |
 | `03-web/sqli` | SQL injection | `<Scheme>` `<WebHost>` `<Param>` `<Database>` `<Table>` `<LHOST>` |
 | `03-web/sqlmap` | sqlmap | `<Scheme>` `<WebHost>` `<Param>` `<Database>` `<Table>` |
-| `03-web/ssi-el` | SSI and EL injection | `<LHOST>` `<LPORT>` |
+| `03-web/ssi-el` | SSI, ESI and EL injection | `<LHOST>` `<LPORT>` `<Scheme>` `<WebHost>` `<Param>` |
 | `03-web/ssrf` | SSRF | `<Scheme>` `<WebHost>` `<Param>` `<LHOST>` `<Port>` `<InternalIP>` |
 | `03-web/ssti` | SSTI | `<Scheme>` `<WebHost>` `<Param>` `<LHOST>` `<LPORT>` |
 | `03-web/tomcat` | Tomcat | `<Scheme>` `<WebHost>` `<TargetIP>` `<Port>` `<LHOST>` `<LPORT>` `<Username>` `<Password>` |
-| `03-web/upload` | File upload | `<Scheme>` `<File>` `<WebHost>` `<LPORT>` `<LHOST>` |
+| `03-web/upload` | File upload | `<Scheme>` `<File>` `<WebHost>` `<LHOST>` `<LPORT>` `<TargetIP>` `<Share>` `<Username>` `<Password>` |
 | `03-web/web-cves` | Web CVEs: Log4Shell, Shellshock and others | `<EdbID>` `<Scheme>` `<WebHost>` `<LHOST>` `<Param>` `<LPORT>` `<Port>` `<TargetIP>` |
 | `03-web/websocket` | WebSocket attacks | `<WebHost>` |
 | `03-web/wordpress` | WordPress | `<Scheme>` `<WebHost>` `<LPORT>` `<LHOST>` `<Username>` `<Password>` `<Database>` |
 | `03-web/xss` | XSS | `<Scheme>` `<WebHost>` `<LPORT>` `<LHOST>` `<Param>` |
 | `03-web/xxe` | XXE | `<Scheme>` `<WebHost>` `<Port>` `<LHOST>` `<Param>` |
 | `03-web/zabbix` | Zabbix | `<LPORT>` `<LHOST>` `<Scheme>` `<WebHost>` `<Username>` `<Password>` |
+| `04-foothold/av-evasion` | Antivirus evasion in the lab | nothing |
 | `04-foothold/docker-api` | Docker API | `<TargetIP>` `<LPORT>` `<LHOST>` |
 | `04-foothold/file-transfer` | File transfer | `<LHOST>` `<File>` `<Username>` `<TargetIP>` `<LPORT>` |
 | `04-foothold/git-clone-rce` | Git clone RCE | `<LPORT>` `<LHOST>` |
@@ -153,6 +157,7 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `04-foothold/mythic` | Mythic | `<LHOST>` `<LPORT>` |
 | `04-foothold/phishing-payloads` | Phishing payloads | nothing |
 | `04-foothold/public-exploits` | Public exploits | `<TargetIP>` `<EdbID>` `<File>` `<Port>` `<LHOST>` `<LPORT>` |
+| `04-foothold/s3-compatible-services` | S3-compatible services | `<WebHost>` `<Scheme>` |
 | `04-foothold/saltstack` | SaltStack | `<TargetIP>` `<LHOST>` |
 | `04-foothold/shells` | Reverse shells and upgrades | `<LPORT>` `<LHOST>` `<TargetIP>` |
 | `04-foothold/sliver` | Sliver | `<Username>` `<LHOST>` `<LPORT>` `<C2Domain>` `<PivotInternalIP>` `<InternalIP>` `<Port>` |
@@ -181,14 +186,16 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `06-privesc/windows/print-spooler` | Windows privesc: print spooler | `<TargetIP>` `<Username>` `<Password>` `<LHOST>` `<LPORT>` `<Domain>` |
 | `06-privesc/windows/privileged-groups` | Windows privesc: privileged groups and rights | `<TargetIP>` `<Hash>` `<DCIP>` `<Username>` `<LHOST>` `<LPORT>` `<Hostname>` `<Domain>` `<Password>` |
 | `06-privesc/windows/remote-manager-loot` | Windows privesc: remote manager credentials | `<File>` |
+| `06-privesc/windows/restricted-sessions` | Windows privesc: restricted sessions | `<Domain>` `<Username>` `<Hostname>` |
 | `06-privesc/windows/runas` | Windows privesc: running as another user | `<Username>` `<TargetIP>` `<Password>` `<Domain>` `<LPORT>` `<LHOST>` `<TargetUser>` |
 | `06-privesc/windows/scheduled-tasks` | Windows privesc: scheduled tasks and autoruns | `<LHOST>` `<LPORT>` |
 | `06-privesc/windows/services` | Windows privesc: services | `<LHOST>` `<LPORT>` `<Username>` `<Service>` `<File>` |
+| `06-privesc/windows/symlink-attacks` | Windows privesc: symlink attacks | nothing |
 | `06-privesc/windows/uac-bypass` | Windows privesc: UAC bypass | `<LHOST>` `<LPORT>` `<Username>` `<Password>` |
 | `06-privesc/windows/windows-creds` | Windows privesc: credential hunting | `<File>` `<TargetIP>` `<Username>` `<Password>` `<Domain>` `<DCHost>` |
 | `06-privesc/windows/windows-enum` | Windows privesc: enumeration | nothing |
 | `06-privesc/windows/windows-kernel` | Windows privesc: kernel exploits | `<TargetIP>` `<Hash>` |
-| `07-ad/acl-abuse` | AD ACL abuse | `<TargetUser>` `<Group>` `<Computer>` `<Hash>` `<DCIP>` `<Domain>` `<Username>` `<Password>` `<TargetIP>` |
+| `07-ad/acl-abuse` | AD ACL abuse | `<TargetUser>` `<Group>` `<Computer>` `<Hash>` `<DCIP>` `<Domain>` `<Username>` `<Password>` `<DCHost>` `<TargetIP>` |
 | `07-ad/ad-recycle-bin` | AD recycle bin | `<DCIP>` `<Username>` `<Domain>` `<Password>` `<BaseDN>` `<TargetUser>` |
 | `07-ad/adcs-esc` | ADCS ESC reference | `<Username>` `<Domain>` `<Password>` `<DCIP>` `<DomainSID>` `<TargetIP>` `<CA>` |
 | `07-ad/adcs` | ADCS | `<DCIP>` `<Hash>` `<Username>` `<Domain>` `<Password>` `<CA>` `<Template>` `<DomainSID>` `<TargetIP>` `<TargetUser>` |
@@ -198,6 +205,7 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `07-ad/delegation` | AD delegation | `<DCIP>` `<DCHost>` `<Domain>` `<Username>` `<Password>` `<Hostname>` `<Hash>` `<Computer>` |
 | `07-ad/domain-enum` | AD enumeration | `<DCIP>` `<DCHost>` `<Domain>` `<Username>` `<Password>` `<Hash>` |
 | `07-ad/dpapi` | DPAPI | `<TargetUser>` `<Password>` `<Hash>` `<Username>` `<DCHost>` `<Hostname>` `<Domain>` `<TargetIP>` |
+| `07-ad/forest-trusts` | AD forest trusts | `<Username>` `<Password>` `<Domain>` `<Hash>` `<DCHost>` |
 | `07-ad/gmsa` | gMSA abuse | `<DCIP>` `<Username>` `<Password>` `<Domain>` `<TargetUser>` |
 | `07-ad/golden-silver` | Forging Kerberos tickets | `<DCIP>` `<Domain>` `<Username>` `<Password>` `<DomainSID>` `<Hostname>` `<DCHost>` |
 | `07-ad/gpo-abuse` | GPO abuse | `<DCIP>` `<Domain>` `<Username>` `<Password>` `<Hash>` |

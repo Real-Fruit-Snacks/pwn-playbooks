@@ -5,6 +5,7 @@
 - [ ] Default credentials for the product: admin:admin, and the vendor's documentation
 - [ ] SQL injection in both fields: admin'-- - and ' OR 1=1 LIMIT 1-- -, then :Pb sqli
 - [ ] The password reset and registration pages, and the calls the page makes in the background, from F12 and Network
+- [ ] Cookie flags, session rotation, CSRF, reset poisoning and MFA with an account I own: :Pb auth-sessions
 - [ ] The lockout threshold, before anything below
 - [ ] A success usually answers 302 with a new Set-Cookie: when every failure is 200, -fc 200 in ffuf
 

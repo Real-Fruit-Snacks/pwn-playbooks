@@ -1,7 +1,7 @@
 [sources.exam-guide]
 title = "OSCP+ Exam Guide"
 url = "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide"
-read_on = "2026-11-30"
+read_on = "2026-12-02"
 
 [sources.exam-faq]
 title = "OSCP+ Exam FAQ"
@@ -15,7 +15,7 @@ read_on = "2026-11-22"
 
 [playbooks."01-checklists/ad"]
 exam = "mixed"
-requires_tools = ["netexec", "impacket", "kerbrute", "certipy", "hashcat", "snaffler", "peass-ng", "evil-winrm", "responder", "ligolo-ng"]
+requires_tools = ["netexec", "impacket", "kerbrute", "certipy", "hashcat", "snaffler", "peass-ng", "evil-winrm", "responder", "ligolo-ng", "ad-sweep", "cred-spray"]
 
 [[playbooks."01-checklists/ad".restricted]]
 section = "No credentials yet"
@@ -173,7 +173,7 @@ requires_tools = ["phpggc", "ysoserial", "netcat", "tcpdump", "python3"]
 
 [playbooks."03-web/discovery"]
 exam = "reviewed"
-requires_tools = ["curl", "whatweb", "feroxbuster", "ffuf", "gobuster", "katana", "arjun", "git-dumper", "davtest", "cadaver", "searchsploit"]
+requires_tools = ["curl", "whatweb", "feroxbuster", "ffuf", "gobuster", "katana", "arjun", "git-dumper", "davtest", "cadaver", "searchsploit", "jq", "ilspycmd"]
 
 [playbooks."03-web/email-injection"]
 exam = "reviewed"
@@ -288,7 +288,7 @@ sources = ["exam-guide"]
 
 [playbooks."03-web/ssi-el"]
 exam = "reviewed"
-requires_tools = []
+requires_tools = ["curl", "python3", "tcpdump"]
 
 [playbooks."03-web/ssrf"]
 exam = "reviewed"
@@ -444,6 +444,10 @@ reason = "The Exam Guide limits Metasploit modules to one target and locks in th
 basis = "offsec"
 sources = ["exam-guide"]
 
+[playbooks."04-foothold/s3-compatible-services"]
+exam = "reviewed"
+requires_tools = ["awscli", "curl"]
+
 [playbooks."04-foothold/shells"]
 exam = "mixed"
 requires_tools = ["penelope", "netcat", "socat", "evil-winrm", "shell-tunnel"]
@@ -480,7 +484,7 @@ requires_tools = ["hashcat", "john", "keepass", "office2john", "zip2john", "7zip
 
 [playbooks."05-passwords/spraying"]
 exam = "reviewed"
-requires_tools = ["netexec", "impacket", "kerbrute", "evil-winrm"]
+requires_tools = ["netexec", "impacket", "kerbrute", "evil-winrm", "cred-spray"]
 
 [playbooks."05-passwords/wordlists"]
 exam = "reviewed"
@@ -500,7 +504,7 @@ requires_tools = ["docker", "lxd", "kubectl", "git", "curl", "cdk"]
 
 [playbooks."06-privesc/linux/linux-creds"]
 exam = "reviewed"
-requires_tools = ["curl", "john", "netexec", "mysql", "tcpdump", "wireshark", "zip2john"]
+requires_tools = ["curl", "john", "netexec", "mysql", "tcpdump", "wireshark", "zip2john", "ffmpeg"]
 
 [playbooks."06-privesc/linux/linux-enum"]
 exam = "reviewed"
@@ -516,7 +520,7 @@ requires_tools = ["mysql", "gcc", "searchsploit", "netcat"]
 
 [playbooks."06-privesc/linux/path-hijack"]
 exam = "reviewed"
-requires_tools = ["gcc", "python3"]
+requires_tools = ["gcc", "python3", "dstat", "strace"]
 
 [playbooks."06-privesc/linux/restricted-shell"]
 exam = "reviewed"
@@ -573,6 +577,10 @@ requires_tools = ["metasploit-framework", "netexec", "impacket", "evil-winrm", "
 exam = "reviewed"
 requires_tools = ["git", "python3", "hashcat"]
 
+[playbooks."06-privesc/windows/restricted-sessions"]
+exam = "reviewed"
+requires_tools = []
+
 [playbooks."06-privesc/windows/runas"]
 exam = "reviewed"
 requires_tools = ["runascs", "netexec", "evil-winrm", "metasploit-framework", "netcat"]
@@ -584,6 +592,10 @@ requires_tools = ["metasploit-framework", "netcat"]
 [playbooks."06-privesc/windows/services"]
 exam = "reviewed"
 requires_tools = ["metasploit-framework", "peass-ng", "accesschk", "netcat"]
+
+[playbooks."06-privesc/windows/symlink-attacks"]
+exam = "reviewed"
+requires_tools = ["git", "msbuild", "procmon", "symboliclink-testing-tools"]
 
 [playbooks."06-privesc/windows/uac-bypass"]
 exam = "reviewed"
@@ -663,11 +675,22 @@ sources = ["exam-guide", "exam-faq"]
 
 [playbooks."07-ad/domain-enum"]
 exam = "reviewed"
-requires_tools = ["netexec", "impacket", "kerbrute", "certipy", "ldapdomaindump", "bloodhound-ce", "rusthound-ce", "sharphound", "snaffler", "powerview"]
+requires_tools = ["netexec", "impacket", "kerbrute", "certipy", "ldapdomaindump", "bloodhound-ce", "rusthound-ce", "sharphound", "snaffler", "powerview", "ad-sweep"]
 
 [playbooks."07-ad/dpapi"]
 exam = "reviewed"
 requires_tools = ["impacket", "mimikatz", "pipx", "donpapi", "john", "hashcat"]
+
+[playbooks."07-ad/forest-trusts"]
+exam = "outside-current-exam"
+requires_tools = ["netexec", "impacket", "powerview", "ldapdomaindump", "bloodhound-ce"]
+
+[[playbooks."07-ad/forest-trusts".restricted]]
+section = "*"
+label = "Not on the OSCP exam: advanced cross-forest trust abuse is kept out as a safe reading"
+reason = "This playbook includes advanced cross-forest trust-key and TGT-delegation material beyond the current OSCP path; this scope choice is not a claim of an explicit OffSec prohibition."
+basis = "safe-reading"
+sources = ["exam-guide", "exam-faq"]
 
 [playbooks."07-ad/gmsa"]
 exam = "reviewed"
@@ -811,17 +834,54 @@ exam = "reviewed"
 requires_tools = ["ligolo-ng", "proxychains", "nmap", "netexec", "evil-winrm", "freerdp", "netcat"]
 
 [playbooks."08-pivoting/port-forwarding"]
-exam = "reviewed"
-requires_tools = ["ssh", "chisel", "ligolo-ng", "proxychains", "freerdp", "netcat", "plink"]
+exam = "mixed"
+requires_tools = ["ssh", "chisel", "ligolo-ng", "proxychains", "freerdp", "netcat", "plink", "shell-tunnel"]
+
+[[playbooks."08-pivoting/port-forwarding".restricted]]
+section = "Which one"
+label = "Not on the OSCP exam: shell-tunnel's prebuilt SSH payload is kept out as a safe reading; the built-in ssh.exe and plink paths remain"
+reason = "OffSec does not name prebuilt SSH payloads; shell-tunnel is kept off the exam as its own safe reading."
+basis = "safe-reading"
+sources = ["exam-guide"]
 
 [playbooks."08-pivoting/socat"]
 exam = "reviewed"
 requires_tools = ["socat", "nmap", "netcat", "ligolo-ng"]
 
 [playbooks."08-pivoting/ssh-tunnels"]
-exam = "reviewed"
-requires_tools = ["ssh", "sshuttle", "socat", "proxychains", "nmap", "netexec", "curl", "freerdp", "netcat"]
+exam = "mixed"
+requires_tools = ["ssh", "sshuttle", "socat", "proxychains", "nmap", "netexec", "curl", "freerdp", "netcat", "shell-tunnel"]
+
+[[playbooks."08-pivoting/ssh-tunnels".restricted]]
+section = "shell-tunnel over its ControlMaster"
+label = "Not on the OSCP exam: a prebuilt SSH payload is kept out as a safe reading; plain ssh covers the same forwards"
+reason = "OffSec does not name prebuilt SSH payloads; this section is kept off the exam as its own safe reading."
+basis = "safe-reading"
+sources = ["exam-guide"]
 
 [playbooks."09-bof/bof"]
 exam = "reviewed"
 requires_tools = ["immunity-debugger", "mona", "spike", "metasploit-framework", "netcat", "python3"]
+
+[playbooks."01-checklists/exam-report"]
+exam = "reviewed"
+requires_tools = ["7zip", "poppler-utils"]
+
+[playbooks."02-enum/aws"]
+exam = "reviewed"
+requires_tools = ["awscli"]
+
+[playbooks."03-web/auth-sessions"]
+exam = "reviewed"
+requires_tools = ["burp-suite", "curl"]
+
+[playbooks."04-foothold/av-evasion"]
+exam = "mixed"
+requires_tools = ["shellter", "wine32", "metasploit-framework", "netcat"]
+
+[[playbooks."04-foothold/av-evasion".restricted]]
+section = "*"
+label = "OSCP one-target limit: a Meterpreter payload used with any technique below still spends my one Metasploit target; a plain reverse shell does not"
+reason = "The Exam Guide limits Meterpreter to one target even when another tool packages its payload."
+basis = "offsec"
+sources = ["exam-guide"]

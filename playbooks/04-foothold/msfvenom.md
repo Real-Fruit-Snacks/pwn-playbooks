@@ -9,6 +9,7 @@ systeminfo | findstr /B /C:"System Type"
 - [ ] Stageless, shell_reverse_tcp with an underscore, is caught by nc
 - [ ] Staged, shell/reverse_tcp and every meterpreter/, needs multi/handler with the same payload
 - [ ] Defender flags default msfvenom output, encoder or not
+- [ ] A payload stopped by antivirus: the controlled baseline and Shellter workflow in :Pb av-evasion, never disabling the target's defenses
 - [ ] Each file into the target's upload/ folder, then fetched with the line serve files gives
 
 ## Windows programs
