@@ -13,6 +13,7 @@ Sub AutoOpen()
 End Sub
 - [ ] AutoOpen runs when the document opens; Document_Open is Word's own name for the same
 - [ ] Antivirus matches the obvious strings: powershell split and joined again, and no payload left readable
+- [ ] The controlled detection baseline and payload testing in :Pb av-evasion, without disabling defenses on the target
 - [ ] The whole chain tried on a machine of my own first: a macro that errors wastes the one chance
 
 ## XLL

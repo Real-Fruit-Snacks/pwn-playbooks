@@ -1,9 +1,12 @@
 # AD enumeration
 
 ## Before anything
-At the pwn-broker prompt: tool install netexec, tool install impacket and tool install bloodhound-ce.
+At the pwn-broker prompt: tool install netexec, tool install impacket, tool install bloodhound-ce and tool install ad-sweep.
+Anonymous SMB identity and signing, with an ordered JSON report that will not overwrite an earlier one:
+ad-sweep <DCIP> --module target-info --output ad-sweep-target-info.json
 nxc smb <DCIP>
-- [ ] The domain and the DC's name from that line: <DCHost> and <Domain> added with host add, at the pwn-broker prompt
+- [ ] ad-sweep wraps the local nxc; it adds bounded targets, isolated attempts and reports, not extra NetExec modules
+- [ ] The domain and the DC's name from that output: <DCHost> and <Domain> added with host add, at the pwn-broker prompt
 Kerberos refuses a clock more than five minutes off the DC's:
 sudo ntpdate <DCIP>
 - [ ] Shares, null sessions and RID cycling: :Pb smb
@@ -34,6 +37,9 @@ nxc smb <DCIP> -u '<Username>' -p '<Password>' --pass-pol
 - [ ] [+] means it is good, and every step below runs again for each new credential
 
 ## Quick wins with a credential
+The implemented SMB modules first, with one credential and separate evidence from the LDAP queries:
+ad-sweep <DCIP> -d <Domain> -u '<Username>' -p '<Password>' --module shares,users,groups --output ad-sweep-domain.json
+- [ ] Only target-info, shares, users and groups are built in; the LDAP, Kerberos and BloodHound steps below still run on their own
 nxc ldap <DCIP> -u '<Username>' -p '<Password>' --users-export users.txt
 nxc ldap <DCIP> -u '<Username>' -p '<Password>' -M get-desc-users
 nxc ldap <DCIP> -u '<Username>' -p '<Password>' --password-not-required
