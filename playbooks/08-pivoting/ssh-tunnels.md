@@ -71,3 +71,18 @@ pkill -f 'ssh .*-N'
 - [ ] sshd stopped on Kali and the throwaway account removed
 sudo systemctl stop ssh
 sudo userdel -r tunnel
+
+## shell-tunnel over its ControlMaster
+- [ ] Not on the OSCP exam: a prebuilt SSH payload is kept out as a safe reading; plain ssh covers the same forwards
+After tool install shell-tunnel and the callback from :Pb shells, the handler prints THE-BIND-PORT and starts a master socket. Reuse that authenticated connection; do not start a second payload:
+ssh -S /tmp/shell-tunnel-THE-BIND-PORT.sock -O check -p THE-BIND-PORT svc@127.0.0.1
+A SOCKS proxy into the target's networks:
+ssh -S /tmp/shell-tunnel-THE-BIND-PORT.sock -O forward -D 1080 -p THE-BIND-PORT svc@127.0.0.1
+An internal service on a Kali port:
+ssh -S /tmp/shell-tunnel-THE-BIND-PORT.sock -O forward -L <LPORT>:<InternalIP>:<Port> -p THE-BIND-PORT svc@127.0.0.1
+A port on the target that reaches a service Kali can reach:
+ssh -S /tmp/shell-tunnel-THE-BIND-PORT.sock -O forward -R <LPORT>:<InternalIP>:<Port> -p THE-BIND-PORT svc@127.0.0.1
+- [ ] -O forward adds each forward to the existing master; ExitOnForwardFailure=yes in the handler catches a failed bind
+- [ ] SFTP uses the same socket: sftp -o ControlPath=/tmp/shell-tunnel-THE-BIND-PORT.sock -P THE-BIND-PORT svc@127.0.0.1
+Close the master and every forward after the work:
+ssh -S /tmp/shell-tunnel-THE-BIND-PORT.sock -O exit -p THE-BIND-PORT svc@127.0.0.1

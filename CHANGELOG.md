@@ -1,5 +1,12 @@
 # Changelog
 
+## v2026.12.04
+
+- Eight new playbooks: `01-checklists/exam-report` for evidence capture, report packaging and upload checks; `02-enum/aws` for read-only AWS identity, policy and resource enumeration; `03-web/auth-sessions` for session lifecycle, fixation, CSRF, password-reset and MFA checks; `04-foothold/av-evasion` for controlled antivirus testing and Shellter on an isolated lab VM; `04-foothold/s3-compatible-services` for S3-compatible endpoint, bucket, object and adjacent-service workflows; `06-privesc/windows/restricted-sessions` for JEA, constrained-language, kiosk and assigned-access sessions; `06-privesc/windows/symlink-attacks` for Windows link, junction, object-manager and race primitives; and `07-ad/forest-trusts` for trust enumeration and cross-forest attack prerequisites.
+- The AD checklist and domain-enumeration playbook gain `ad-sweep` for bounded, isolated NetExec runs with JSON reports. The password-spraying and AD checklists gain `cred-spray` with dry runs, explicit attempt caps, delays, credential masking and JSON evidence.
+- The shells and pivoting playbooks cover shell-tunnel's current listener, callback and ControlMaster workflow, including dynamic, local and remote forwarding over the authenticated master socket.
+- Seven existing playbooks gain reviewed techniques: ADIDNS dynamic-DNS workflows in `07-ad/ntlm-relay`; logon-script abuse and restoration in `07-ad/acl-abuse`; IIS `web.config` execution in `03-web/upload`; video-group framebuffer capture in `06-privesc/linux/linux-creds`; Python bytecode and privileged plugin load paths in `06-privesc/linux/path-hijack`; Blazor WebAssembly client review in `03-web/discovery`; and a separate ESI workflow in the retitled `03-web/ssi-el` playbook.
+
 ## v2026.11.30
 
 - Three playbooks for command-and-control frameworks, in `04-foothold`: `sliver`, for Sliver v1.7.9 from pwn-shop's `sliver` package; `mythic`, for installing Mythic v3.4.0.62 by hand on Kali with Docker; and `havoc`, for building Havoc from its final, archived revision. Each covers listeners, payloads, callbacks and cleanup. They are reviewed for the OSCP exam: OffSec allows tools that do no restricted action, and names none of the three as restricted.

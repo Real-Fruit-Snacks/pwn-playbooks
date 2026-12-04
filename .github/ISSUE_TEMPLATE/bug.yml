@@ -7,7 +7,7 @@ body:
     attributes:
       label: Versions
       description: Kali, pwn-broker (`pwn-broker --version`) and the playbooks release, which ends the Playbook line at the top of each playbook in the note
-      placeholder: Kali 2026.3, pwn-broker 0.1.17, playbooks 2026.11.30
+      placeholder: Kali 2026.3, pwn-broker 0.1.17, playbooks 2026.12.04
     validations:
       required: true
   - type: input

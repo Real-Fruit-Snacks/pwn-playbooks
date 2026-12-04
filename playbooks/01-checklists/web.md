@@ -35,6 +35,7 @@ ffuf -u <Scheme>://<WebHost> -H 'Host: FUZZ.<Domain>' -w /usr/share/seclists/Dis
 
 ## Test every input
 - [ ] Default credentials and weak passwords on every login: :Pb login-forms
+- [ ] Cookies, session rotation, CSRF, reset links and MFA on every authenticated workflow: :Pb auth-sessions
 - [ ] SQL injection in every parameter, and NoSQL injection where the data is JSON: :Pb sqli, :Pb nosqli
 - [ ] File inclusion wherever a file path or page name goes in: :Pb lfi
 - [ ] Command injection wherever it runs a system tool: :Pb cmdi

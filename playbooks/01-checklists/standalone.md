@@ -80,5 +80,6 @@ netstat -ano | findstr LISTENING
 
 ## Done
 - [ ] The root or SYSTEM proof, with the IP, from an interactive shell
+- [ ] Proof submission, command output and the reproducible final report completed: :Pb exam-report
 - [ ] Every credential found into my list, and tried on the other hosts
 - [ ] Other network interfaces: a pivot, :Pb ligolo, then :Pb ports beyond it

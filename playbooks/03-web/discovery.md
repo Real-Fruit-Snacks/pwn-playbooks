@@ -65,6 +65,22 @@ grep -hoE '/api/[a-zA-Z0-9/_-]+' js/* | sort -u
 API documentation left in place:
 for p in swagger.json openapi.json api-docs swagger-ui.html graphql; do curl -sk -o /dev/null -w "%{http_code} /$p\n" "<Scheme>://<WebHost>/$p"; done
 
+## Blazor WebAssembly assemblies
+Browser developer tools first: application .dll files under _framework mean WebAssembly, not Blazor Server:
+curl -sk <Scheme>://<WebHost>/_framework/blazor.boot.json -o blazor.boot.json
+jq -r '.resources.assembly // {} | keys[]' blazor.boot.json | sort -u > blazor-dlls.txt
+mkdir -p blazor-dlls
+while read -r f; do curl -sk "<Scheme>://<WebHost>/_framework/$f" -o "blazor-dlls/$f"; done < blazor-dlls.txt
+- [ ] The site's base path prepended when it is not /, and fingerprinted assembly names or a newer boot-manifest schema resolved from the actual JSON rather than an assumed key
+- [ ] Framework DLLs separated from the application's own and third-party DLLs; every late-loading assembly captured while using each feature
+ILSpy's GUI, or ilspycmd on Kali:
+ilspycmd -o decompiled "blazor-dlls/THE-APPLICATION.dll"
+grep -RniE 'symmetric|securitykey|jwt|issuer|audience|claim|password|secret|api/' decompiled
+- [ ] Hardcoded symmetric JWT keys, claim names, issuer and audience, API routes, storage keys and client-side authorization logic recorded
+- [ ] A key or role in the client is public and changeable: reproduce the exact token or request the server accepts, then work through :Pb api
+- [ ] Client-side role checks are not server authorization; every discovered API route tested directly and through :Pb idor
+- [ ] Blazor Server instead executes components on the server and uses SignalR for UI events; it does not ship the same application assemblies, so inspect _blazor traffic and API calls rather than inventing DLL downloads
+
 ## Backups and an exposed .git
 A copy of a page the server hands out as text, source and passwords included:
 for x in .bak .old .orig .save .txt '~'; do curl -sk -o /dev/null -w "%{http_code} %{url_effective}\n" "<Scheme>://<WebHost>/THE-PAGE$x"; done

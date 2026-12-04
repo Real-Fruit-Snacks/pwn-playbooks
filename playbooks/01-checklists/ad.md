@@ -1,10 +1,11 @@
 # AD checklist
 
 ## Before I start
-At the pwn-broker prompt: tool install netexec, tool install impacket, tool install kerbrute and tool install certipy.
+At the pwn-broker prompt: tool install netexec, tool install impacket, tool install kerbrute, tool install certipy, tool install ad-sweep and tool install cred-spray.
 - [ ] All TCP ports on every host, then the top UDP ports: :Pb ports
-- [ ] The domain name and the DC's host name, from the scan or from nxc
-nxc smb <DCIP>
+- [ ] Anonymous SMB identity and signing captured in a target-local JSON report
+ad-sweep <DCIP> --module target-info --output ad-sweep-target-info.json
+- [ ] The domain name and the DC's host name, from the scan or from that output
 - [ ] The domain and the DC added to /etc/hosts: host add, at the pwn-broker prompt
 - [ ] My clock set to the DC's, or Kerberos fails with KRB_AP_ERR_SKEW
 sudo timedatectl set-ntp off
@@ -29,7 +30,10 @@ nxc smb <DCIP> -u users.txt -p users.txt --no-bruteforce --continue-on-success
 
 ## With a domain credential
 nxc smb <DCIP> -d <Domain> -u '<Username>' -p '<Password>'
-- [ ] Tried on every host and protocol: SMB, WinRM, RDP, MSSQL and LDAP, in :Pb smb
+ad-sweep <DCIP> -d <Domain> -u '<Username>' -p '<Password>' --module shares,users,groups --output ad-sweep-domain.json
+- [ ] Explicit host:port:service endpoints collected in endpoints.txt, then the whole reuse plan inspected without a connection
+cred-spray -T endpoints.txt -u '<Username>' -p '<Password>' --no-scan --dry-run --mask-creds --show-all
+- [ ] Tried on every host and protocol with the lockout-aware workflow: SMB, WinRM, RDP, MSSQL, SSH and LDAP in :Pb spraying
 - [ ] A login on an MSSQL server: impersonation and linked servers, :Pb mssql-impersonation
 - [ ] Users, groups, the password policy and every description: :Pb domain-enum and :Pb ldap
 - [ ] Kerberoasting: :Pb kerberoasting
@@ -72,6 +76,7 @@ impacket-secretsdump -just-dc-ntlm '<Domain>/<Username>:<Password>@<DCIP>'
 - [ ] The Administrator hash into evil-winrm on the DC for the proof
 - [ ] Persistence, where I am asked to show it: :Pb golden-silver, :Pb sidhistory-adminsdholder
 - [ ] Other domains in a trust: the same checklist again from the top
+- [ ] Every proof submitted and captured, and every attack reproducible in the final report: :Pb exam-report
 My clock back on NTP when the box is done:
 sudo timedatectl set-ntp on
 

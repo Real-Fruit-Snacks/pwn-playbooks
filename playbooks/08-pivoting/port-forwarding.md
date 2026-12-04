@@ -5,6 +5,8 @@
 - [ ] plink.exe, one upload: reverse forwards to Kali, with the password on the command line
 - [ ] netsh portproxy, as a local administrator: a port on the pivot relayed to an internal host
 - [ ] A whole network: :Pb ligolo or :Pb chisel
+- [ ] shell-tunnel on Windows or Linux: :Pb shells for the callback, then :Pb ssh-tunnels for -L, -R and -D over its ControlMaster
+- [ ] Not on the OSCP exam: shell-tunnel's prebuilt SSH payload is kept out as a safe reading; the built-in ssh.exe and plink paths remain
 where.exe ssh
 ssh -V
 
