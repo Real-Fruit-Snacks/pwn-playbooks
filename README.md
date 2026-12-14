@@ -3,8 +3,10 @@
 Playbooks for pwn-broker: read into the note, fill in, run
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.svg">
-  <img alt="A note in vim beside the playbooks folder. :Pb sm is typed and Tab completes smb, which reads the SMB playbook into the note: its Playbook line, the run block from my to 'y with a line :'y,'zs/<TargetIP>/<Replace>/ge for each placeholder, and a Fill in line. 10.10.10.17, corp.local and svc_sql are typed over three of the <Replace> words, V} and &quot;qy copy the block into register q, and @q runs it: every <TargetIP>, <Domain> and <Username> in the playbook, the Fill in line and the nxc smb line included, turns into those values, while <Password>, <Hash> and <Share> stay as they are. On the right, smb.md lights up in the folder 02-enum" src="docs/assets/panel-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.svg">
+  <source media="(max-width: 640px)" srcset="docs/assets/panel-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark.svg">
+  <img src="docs/assets/cover-light.svg" alt="Pwn Playbooks. An open book with an orange ribbon beside a mountain lake." width="100%">
 </picture>
 
 ```text
@@ -25,6 +27,15 @@ forest/dc01 > tool install playbooks
 - [Usage, Kali Dependencies, Vim Run Block & All 143 Playbooks](docs/PLAYBOOKS.md)
 - [Placeholder Reference](placeholders.toml) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 - [Issues](https://github.com/Real-Fruit-Snacks/pwn-playbooks/issues): questions and bug reports
+
+## Reporting an issue
+
+Keep personal details and private system names out of public reports.
+Check screenshots for account details before sharing them.
+Use the [security policy](SECURITY.md) for sensitive reports.
+
+For layout problems, include the operating system, browser and display scale.
+A screenshot with sample data is usually enough.
 
 ## Licence
 
