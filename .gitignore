@@ -2,3 +2,7 @@ dist/
 __pycache__/
 .pytest_cache/
 .venv/
+
+# Local maintainer instructions
+AGENTS.md
+AGENTS.override.md
