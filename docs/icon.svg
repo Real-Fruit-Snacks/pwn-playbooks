@@ -10,10 +10,13 @@
   <rect width="64" height="64" rx="14" fill="url(#app-ico-cyc-rise)" opacity=".72" />
   <rect x=".625" y=".625" width="62.75" height="62.75" rx="13.375" fill="none" stroke="#374653" stroke-width="1.25" />
   <g id="app-sym-pwn-playbooks">
-    <path fill="#245D85" d="M10 18 30 24V53L10 47Z"/>
-    <path fill="#74B8E8" d="M54 18 34 24V53L54 47Z"/>
-    <path fill="#F5F7F9" d="M10 11Q21 11 30 18V46Q22 40 10 40Z"/>
-    <path fill="#74B8E8" d="M54 11Q43 11 34 18V46Q42 40 54 40Z"/>
-    <path fill="#F06E2B" d="M38 10H47V32L42 28 38 32Z"/>
+    <path fill="#245D85" d="M10 28Q22 28 30 33V54Q22 48 10 48ZM34 33Q42 28 54 28V48Q42 48 34 54Z"/>
+    <path fill="#F5F7F9" d="M10 10Q21 10 30 18V46Q22 40 10 40Z"/>
+    <path fill="#B5DDF7" d="M54 10Q43 10 34 18V46Q42 40 54 40Z"/>
+    <path fill="#74B8E8" d="M54 15V40Q42 40 34 46Q37 42 38 30V22Z"/>
+    <path fill="#F06E2B" d="M39 12 49 10V34L44 30 39 34Z"/>
+    <path fill="#FF9254" d="M39 12 49 10V16L39 19Z"/>
+    <path fill="#245D85" d="M14 19Q20 20 26 24V28Q20 24 14 23ZM14 27Q20 28 24 31V35Q20 32 14 31Z"/>
+    <path fill="#74B8E8" d="M10 40Q22 40 30 46V50Q22 44 10 44Z"/>
   </g>
 </svg>
