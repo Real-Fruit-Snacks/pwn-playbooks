@@ -6,7 +6,7 @@ Playbooks for pwn-broker: read into the note, fill in, run
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.svg">
   <source media="(max-width: 640px)" srcset="docs/assets/panel-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark.svg">
-  <img src="docs/assets/cover-light.svg" alt="Pwn Playbooks. An open book with an orange ribbon beside a mountain lake." width="100%">
+  <img src="docs/assets/cover-light.svg" alt="Pwn Playbooks. A mountain valley and a small orange tent unfold from a pop-up book." width="100%">
 </picture>
 
 ```text
