@@ -21,6 +21,12 @@ forest/dc01 > tool install playbooks
 - **Versioned like a tool:** Packaged in [pwn-shop](https://github.com/Real-Fruit-Snacks/pwn-shop) with SHA-256 checksums, validated by `build.py check` and real vim tests in CI, and removed cleanly at `finish`.
 - **Standalone compatible:** Unzip any [release](https://github.com/Real-Fruit-Snacks/pwn-playbooks/releases) and `:r playbooks/<phase>/<name>.md` in any vim session without `pwn-broker`.
 
+## Pwn handbook
+
+[Broker](https://real-fruit-snacks.github.io/pwn-broker/) · [Term](https://real-fruit-snacks.github.io/pwn-term/) · [Shop](https://real-fruit-snacks.github.io/pwn-shop/) · **Playbooks** · [Report](https://real-fruit-snacks.github.io/pwn-report/)
+
+Use [pwn-term](https://real-fruit-snacks.github.io/pwn-term/#downloads) for side-by-side local shells on Windows or Linux.
+
 ## Documentation
 
 - [Project Page (pwn handbook)](https://real-fruit-snacks.github.io/pwn-playbooks/)
