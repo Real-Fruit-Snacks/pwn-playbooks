@@ -120,7 +120,7 @@
 </section>
 <div class="wrap stack" id="overview" tabindex="-1">
 <section class="card first" aria-labelledby="overview-title">
-    <p class="runhead"><b>pwn-playbooks <span data-gen="version">2026.12.04</span></b><span><span data-gen="count">143</span> playbooks · pwn-broker 0.1.14+</span><span>CC BY 4.0</span></p>
+    <p class="runhead"><b>pwn-playbooks <span data-gen="version">2026.12.18</span></b><span><span data-gen="count">166</span> playbooks · pwn-broker 0.1.14+</span><span>CC BY 4.0</span></p>
     <div class="hero">
         <div>
             <h2 class="lead" id="overview-title">How the templates work</h2>
@@ -142,7 +142,7 @@
             <div class="screenbox">
                 <p class="bar" aria-hidden="true"><b>Note window</b><span>vim notes.md</span></p>
 <pre class="vim-buf" id="buf" tabindex="0" aria-labelledby="vim-cap"><code><span class="m">##########@@@@@@@@@@</span>
-Playbook: SMB enumeration   02-enum/smb   <span data-gen="version">2026.12.04</span>
+Playbook: SMB enumeration   02-enum/smb   <span data-gen="version">2026.12.18</span>
 <span class="run">my</span>
 <span class="run">/^\%&gt;'yEND OF smb PLAYBOOK$</span>
 <span class="run">mz</span>
@@ -227,7 +227,7 @@ END OF smb PLAYBOOK
 
 <section class="card ref" id="playbooks" aria-labelledby="playbooks-h">
     <h2 id="playbooks-h">The playbooks</h2>
-    <p class="intro"><span data-gen="count">143</span> playbooks in <span data-gen="folders">10</span> folders, release <span data-gen="version">2026.12.04</span>. The folders go by phase, with OS folders where they help. <code>:Pb</code> finds a playbook by its file name wherever it sits, so each name is used once in the whole tree.</p>
+    <p class="intro"><span data-gen="count">166</span> playbooks in <span data-gen="folders">10</span> folders, release <span data-gen="version">2026.12.18</span>. The folders go by phase, with OS folders where they help. <code>:Pb</code> finds a playbook by its file name wherever it sits, so each name is used once in the whole tree.</p>
     <div class="find" hidden>
         <label for="find">Find a playbook</label>
         <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="kerberoast, smb, potato…">
@@ -245,9 +245,10 @@ END OF smb PLAYBOOK
                 </ul>
             </div>
             <div class="folder" data-folder="02-enum">
-                <h3>Enumeration <span class="path">02-enum/</span> <span class="n">23</span></h3>
+                <h3>Enumeration <span class="path">02-enum/</span> <span class="n">24</span></h3>
                 <ul>
                     <li><code>aws</code> <span>AWS enumeration</span></li>
+                    <li><code>covert-ldap</code> <span>Covert and iterative LDAP enumeration</span></li>
                     <li><code>cups</code> <span>CUPS and IPP enumeration</span></li>
                     <li><code>dns</code> <span>DNS enumeration</span></li>
                     <li><code>ftp</code> <span>FTP enumeration</span></li>
@@ -314,19 +315,26 @@ END OF smb PLAYBOOK
                 </ul>
             </div>
             <div class="folder" data-folder="04-foothold">
-                <h3>Foothold <span class="path">04-foothold/</span> <span class="n">16</span></h3>
+                <h3>Foothold <span class="path">04-foothold/</span> <span class="n">23</span></h3>
                 <ul>
                     <li><code>av-evasion</code> <span>Antivirus evasion in the lab</span></li>
+                    <li><code>cicd-pipelines</code> <span>CI/CD pipeline and artifact review</span></li>
+                    <li><code>clickonce-appdomain</code> <span>ClickOnce and AppDomainManager loading</span></li>
+                    <li><code>dll-sideloading</code> <span>DLL sideloading and proxying</span></li>
                     <li><code>docker-api</code> <span>Docker API</span></li>
+                    <li><code>dotnet-tradecraft</code> <span>Advanced .NET tradecraft</span></li>
                     <li><code>file-transfer</code> <span>File transfer</span></li>
                     <li><code>git-clone-rce</code> <span>Git clone RCE</span></li>
                     <li><code>havoc</code> <span>Havoc</span></li>
+                    <li><code>html-wasm-smuggling</code> <span>HTML and WebAssembly delivery</span></li>
                     <li><code>kubernetes</code> <span>Kubernetes</span></li>
                     <li><code>metasploit</code> <span>Metasploit</span></li>
                     <li><code>msfvenom</code> <span>msfvenom payloads</span></li>
                     <li><code>mythic</code> <span>Mythic</span></li>
+                    <li><code>phishing-operations</code> <span>Phishing operations and delivery workflows</span></li>
                     <li><code>phishing-payloads</code> <span>Phishing payloads</span></li>
                     <li><code>public-exploits</code> <span>Public exploits</span></li>
+                    <li><code>red-team-infrastructure</code> <span>Resilient red team infrastructure</span></li>
                     <li><code>s3-compatible-services</code> <span>S3-compatible services</span></li>
                     <li><code>saltstack</code> <span>SaltStack</span></li>
                     <li><code>shells</code> <span>Reverse shells and upgrades</span></li>
@@ -361,15 +369,23 @@ END OF smb PLAYBOOK
                 </ul>
             </div>
             <div class="folder" data-folder="06-privesc/windows">
-                <h3>Windows privesc <span class="path">06-privesc/windows/</span> <span class="n">17</span></h3>
+                <h3>Windows privesc <span class="path">06-privesc/windows/</span> <span class="n">25</span></h3>
                 <ul>
+                    <li><code>access-tokens</code> <span>Windows access tokens and named pipes</span></li>
+                    <li><code>advanced-persistence</code> <span>Advanced Windows persistence</span></li>
                     <li><code>always-install-elevated</code> <span>AlwaysInstallElevated</span></li>
                     <li><code>backup-looting</code> <span>Backup software (Veeam)</span></li>
+                    <li><code>driver-research</code> <span>Windows driver vulnerability research</span></li>
+                    <li><code>edr-telemetry</code> <span>EDR telemetry and application-control research</span></li>
                     <li><code>hivenightmare</code> <span>HiveNightmare</span></li>
                     <li><code>keepass</code> <span>KeePass</span></li>
+                    <li><code>kernel-edr</code> <span>Kernel EDR components and callback research</span></li>
+                    <li><code>lsass-protections</code> <span>LSASS protections and credential-access decisions</span></li>
+                    <li><code>persistence-research</code> <span>Persistence and COM research with ProcMon</span></li>
                     <li><code>potatoes</code> <span>SeImpersonate and potatoes</span></li>
                     <li><code>print-spooler</code> <span>Print spooler</span></li>
                     <li><code>privileged-groups</code> <span>Privileged groups and rights</span></li>
+                    <li><code>process-injection</code> <span>Process injection and reflective loading</span></li>
                     <li><code>remote-manager-loot</code> <span>Remote manager credentials</span></li>
                     <li><code>restricted-sessions</code> <span>Restricted sessions</span></li>
                     <li><code>runas</code> <span>Running as another user</span></li>
@@ -383,7 +399,7 @@ END OF smb PLAYBOOK
                 </ul>
             </div>
             <div class="folder" data-folder="07-ad">
-                <h3>Active Directory <span class="path">07-ad/</span> <span class="n">25</span></h3>
+                <h3>Active Directory <span class="path">07-ad/</span> <span class="n">31</span></h3>
                 <ul>
                     <li><code>acl-abuse</code> <span>AD ACL abuse</span></li>
                     <li><code>ad-recycle-bin</code> <span>AD recycle bin</span></li>
@@ -391,21 +407,27 @@ END OF smb PLAYBOOK
                     <li><code>adcs</code> <span>ADCS</span></li>
                     <li><code>asrep</code> <span>AS-REP roasting</span></li>
                     <li><code>coercion</code> <span>Coercion</span></li>
+                    <li><code>com-dcom</code> <span>COM and DCOM research and activation</span></li>
                     <li><code>dcsync</code> <span>DCSync</span></li>
                     <li><code>delegation</code> <span>AD delegation</span></li>
                     <li><code>domain-enum</code> <span>AD enumeration</span></li>
                     <li><code>dpapi</code> <span>DPAPI</span></li>
+                    <li><code>entra-id</code> <span>Entra ID identity and device workflows</span></li>
                     <li><code>forest-trusts</code> <span>AD forest trusts</span></li>
                     <li><code>gmsa</code> <span>gMSA abuse</span></li>
                     <li><code>golden-silver</code> <span>Forging Kerberos tickets</span></li>
                     <li><code>gpo-abuse</code> <span>GPO abuse</span></li>
+                    <li><code>intune</code> <span>Intune managed-endpoint operations</span></li>
                     <li><code>kerberoasting</code> <span>Kerberoasting</span></li>
                     <li><code>laps</code> <span>LAPS abuse</span></li>
                     <li><code>lateral-movement</code> <span>AD lateral movement</span></li>
                     <li><code>machine-account-abuse</code> <span>Machine account abuse</span></li>
                     <li><code>mssql-impersonation</code> <span>MSSQL impersonation and links</span></li>
                     <li><code>ntlm-relay</code> <span>NTLM relay</span></li>
+                    <li><code>pkinit</code> <span>PKINIT, Pass-the-Cert and certificate identity</span></li>
+                    <li><code>relay-over-c2</code> <span>Relaying over C2 and Kerberos relay considerations</span></li>
                     <li><code>responder</code> <span>Responder and NTLM relay</span></li>
+                    <li><code>sccm-advanced</code> <span>Advanced Configuration Manager operations</span></li>
                     <li><code>sccm-wsus</code> <span>SCCM and WSUS</span></li>
                     <li><code>shadow-credentials</code> <span>Shadow credentials</span></li>
                     <li><code>sidhistory-adminsdholder</code> <span>SID history and AdminSDHolder</span></li>
@@ -423,8 +445,9 @@ END OF smb PLAYBOOK
                 </ul>
             </div>
             <div class="folder" data-folder="09-bof">
-                <h3>Buffer overflow <span class="path">09-bof/</span> <span class="n">1</span></h3>
+                <h3>Buffer overflow <span class="path">09-bof/</span> <span class="n">2</span></h3>
                 <ul>
+                    <li><code>beacon-object-files</code> <span>Beacon Object File development</span></li>
                     <li><code>bof</code> <span>Buffer overflow</span></li>
                 </ul>
             </div>

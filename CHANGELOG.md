@@ -1,5 +1,10 @@
 # Changelog
 
+## v2026.12.18
+
+- Twenty-three new playbooks for the SEC665 course: resilient infrastructure; DLL sideloading; ClickOnce/AppDomainManager; HTML/WebAssembly delivery; phishing operations; covert LDAP; LSASS protections; relay over C2; COM/DCOM; process injection; access tokens; EDR telemetry; advanced persistence; Entra ID; Intune; advanced SCCM; PKINIT; CI/CD; .NET tradecraft; Beacon Object Files; persistence research; kernel EDR; and driver research.
+- These add the course's infrastructure, payload, identity, engineering and kernel workflows without duplicating the existing Havoc, ticket, relay, ADCS, SCCM and kernel playbooks.
+
 ## v2026.12.04
 
 - Eight new playbooks: `01-checklists/exam-report` for evidence capture, report packaging and upload checks; `02-enum/aws` for read-only AWS identity, policy and resource enumeration; `03-web/auth-sessions` for session lifecycle, fixation, CSRF, password-reset and MFA checks; `04-foothold/av-evasion` for controlled antivirus testing and Shellter on an isolated lab VM; `04-foothold/s3-compatible-services` for S3-compatible endpoint, bucket, object and adjacent-service workflows; `06-privesc/windows/restricted-sessions` for JEA, constrained-language, kiosk and assigned-access sessions; `06-privesc/windows/symlink-attacks` for Windows link, junction, object-manager and race primitives; and `07-ad/forest-trusts` for trust enumeration and cross-forest attack prerequisites.
