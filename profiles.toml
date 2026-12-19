@@ -885,3 +885,116 @@ label = "OSCP one-target limit: a Meterpreter payload used with any technique be
 reason = "The Exam Guide limits Meterpreter to one target even when another tool packages its payload."
 basis = "offsec"
 sources = ["exam-guide"]
+
+[playbooks."04-foothold/red-team-infrastructure"]
+exam = "reviewed"
+requires_tools = ["terraform", "ansible"]
+
+[playbooks."04-foothold/dll-sideloading"]
+exam = "reviewed"
+requires_tools = ["dumpbin", "signtool", "procmon"]
+
+[playbooks."04-foothold/clickonce-appdomain"]
+exam = "reviewed"
+requires_tools = ["mage", "dotnet"]
+
+[playbooks."04-foothold/html-wasm-smuggling"]
+exam = "reviewed"
+requires_tools = ["emscripten", "cmake"]
+
+[playbooks."04-foothold/phishing-operations"]
+exam = "reviewed"
+requires_tools = ["dig"]
+
+[playbooks."02-enum/covert-ldap"]
+exam = "reviewed"
+requires_tools = ["pyldapsearch", "bofhound", "proxychains"]
+
+[playbooks."06-privesc/windows/lsass-protections"]
+exam = "reviewed"
+requires_tools = ["mimikatz"]
+
+[playbooks."07-ad/relay-over-c2"]
+exam = "outside-current-exam"
+requires_tools = ["netexec", "impacket", "smbtakeover"]
+
+[[playbooks."07-ad/relay-over-c2".restricted]]
+section = "*"
+label = "Not on the OSCP exam: relay, coercion and spoofing are kept out as a safe reading; this is for an authorized advanced lab only"
+reason = "Relay and coercion are outside the current OSCP path and remain for an authorized advanced lab."
+basis = "safe-reading"
+sources = ["exam-guide", "exam-faq"]
+
+[playbooks."07-ad/com-dcom"]
+exam = "reviewed"
+requires_tools = ["procmon", "dumpbin", "oleviewdotnet", "dcomscanner"]
+
+[playbooks."06-privesc/windows/process-injection"]
+exam = "reviewed"
+requires_tools = []
+
+[playbooks."06-privesc/windows/access-tokens"]
+exam = "reviewed"
+requires_tools = []
+
+[playbooks."06-privesc/windows/edr-telemetry"]
+exam = "reviewed"
+requires_tools = ["logman", "fltmc"]
+
+[playbooks."06-privesc/windows/advanced-persistence"]
+exam = "reviewed"
+requires_tools = []
+
+[playbooks."07-ad/entra-id"]
+exam = "outside-current-exam"
+requires_tools = ["roadtools", "azurehound"]
+
+[[playbooks."07-ad/entra-id".restricted]]
+section = "*"
+label = "Not on the OSCP exam: cloud-tenant work is kept out as a safe reading; tenant, users, applications and permitted actions must be explicitly in scope"
+reason = "Entra ID and cloud-tenant workflows are outside the current OSCP path and require explicit cloud-lab scope."
+basis = "safe-reading"
+sources = ["exam-guide", "exam-faq"]
+
+[playbooks."07-ad/intune"]
+exam = "reviewed"
+requires_tools = []
+
+[playbooks."07-ad/sccm-advanced"]
+exam = "mixed"
+requires_tools = ["sccmhunter", "sccmsecrets", "sharpsccm"]
+
+[[playbooks."07-ad/sccm-advanced".restricted]]
+section = "Client-push coercion"
+label = "Not on the OSCP exam: relay and coercion are kept out as a safe reading; OffSec's pages do not name them"
+reason = "The client-push coercion and relay section is kept off the current OSCP path as a safe reading."
+basis = "safe-reading"
+sources = ["exam-guide", "exam-faq"]
+
+[playbooks."07-ad/pkinit"]
+exam = "reviewed"
+requires_tools = ["certipy", "pkinit-tools", "ntpdate"]
+
+[playbooks."04-foothold/cicd-pipelines"]
+exam = "reviewed"
+requires_tools = ["trufflehog"]
+
+[playbooks."04-foothold/dotnet-tradecraft"]
+exam = "reviewed"
+requires_tools = ["dotnet", "donut", "dinvoke"]
+
+[playbooks."09-bof/beacon-object-files"]
+exam = "reviewed"
+requires_tools = ["googletest", "havoc"]
+
+[playbooks."06-privesc/windows/persistence-research"]
+exam = "reviewed"
+requires_tools = ["procmon", "dumpbin"]
+
+[playbooks."06-privesc/windows/kernel-edr"]
+exam = "reviewed"
+requires_tools = ["fltmc", "windbg", "binary-ninja"]
+
+[playbooks."06-privesc/windows/driver-research"]
+exam = "reviewed"
+requires_tools = ["ioctlance", "binary-ninja", "windbg"]
