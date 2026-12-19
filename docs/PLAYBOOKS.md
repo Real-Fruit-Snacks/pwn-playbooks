@@ -1,6 +1,6 @@
 # pwn-playbooks Usage & Playbook Catalog
 
-Complete workflow, Kali dependencies, vim run-block guide, full catalog of all 143 playbooks, and release rules for pwn-playbooks.
+Complete workflow, Kali dependencies, vim run-block guide, full catalog of all 166 playbooks, and release rules for pwn-playbooks.
 
 ## Getting them
 
@@ -11,7 +11,7 @@ In pwn-broker 0.1.14 or later, they install like any tool, from [pwn-shop](https
 ```text
 forest/dc01 > tool install playbooks
 
-  ok    playbooks 2026.12.04 installed (143 playbooks)
+  ok    playbooks 2026.12.18 installed (166 playbooks)
   read  :Pb <name>      in the note window
   list  playbook list   at the prompt
 ```
@@ -42,7 +42,7 @@ A playbook in the note, here the SMB one cut short, reads:
 
 ```text
 ##########@@@@@@@@@@
-Playbook: SMB enumeration   02-enum/smb   2026.12.04
+Playbook: SMB enumeration   02-enum/smb   2026.12.18
 my
 /^\%>'yEND OF smb PLAYBOOK$
 mz
@@ -88,6 +88,7 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `01-checklists/standalone` | Standalone checklist | nothing |
 | `01-checklists/web` | Web checklist | `<Scheme>` `<WebHost>` `<Domain>` |
 | `02-enum/aws` | AWS enumeration | nothing |
+| `02-enum/covert-ldap` | Covert and iterative LDAP enumeration | `<Domain>` `<Username>` `<Password>` `<DCIP>` `<BaseDN>` |
 | `02-enum/cups` | CUPS and IPP enumeration | `<TargetIP>` `<LHOST>` |
 | `02-enum/dns` | DNS enumeration | `<Domain>` `<TargetIP>` |
 | `02-enum/ftp` | FTP enumeration | `<TargetIP>` `<Username>` `<Password>` `<Scheme>` `<WebHost>` |
@@ -147,16 +148,23 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `03-web/xxe` | XXE | `<Scheme>` `<WebHost>` `<Port>` `<LHOST>` `<Param>` |
 | `03-web/zabbix` | Zabbix | `<LPORT>` `<LHOST>` `<Scheme>` `<WebHost>` `<Username>` `<Password>` |
 | `04-foothold/av-evasion` | Antivirus evasion in the lab | nothing |
+| `04-foothold/cicd-pipelines` | CI/CD pipeline and artifact review | nothing |
+| `04-foothold/clickonce-appdomain` | ClickOnce and AppDomainManager loading | nothing |
+| `04-foothold/dll-sideloading` | DLL sideloading and proxying | nothing |
 | `04-foothold/docker-api` | Docker API | `<TargetIP>` `<LPORT>` `<LHOST>` |
+| `04-foothold/dotnet-tradecraft` | Advanced .NET tradecraft | nothing |
 | `04-foothold/file-transfer` | File transfer | `<LHOST>` `<File>` `<Username>` `<TargetIP>` `<LPORT>` |
 | `04-foothold/git-clone-rce` | Git clone RCE | `<LPORT>` `<LHOST>` |
 | `04-foothold/havoc` | Havoc | `<Username>` `<Password>` `<LHOST>` `<LPORT>` |
+| `04-foothold/html-wasm-smuggling` | HTML and WebAssembly delivery | nothing |
 | `04-foothold/kubernetes` | Kubernetes | `<TargetIP>` |
 | `04-foothold/metasploit` | Metasploit | `<Hostname>` `<TargetIP>` `<Port>` `<LPORT>` `<File>` `<Subnet>` `<CIDR>` `<InternalIP>` |
 | `04-foothold/msfvenom` | msfvenom payloads | `<LHOST>` `<LPORT>` `<Scheme>` `<WebHost>` |
 | `04-foothold/mythic` | Mythic | `<LHOST>` `<LPORT>` |
+| `04-foothold/phishing-operations` | Phishing operations and delivery workflows | `<Domain>` |
 | `04-foothold/phishing-payloads` | Phishing payloads | nothing |
 | `04-foothold/public-exploits` | Public exploits | `<TargetIP>` `<EdbID>` `<File>` `<Port>` `<LHOST>` `<LPORT>` |
+| `04-foothold/red-team-infrastructure` | Resilient red team infrastructure | nothing |
 | `04-foothold/s3-compatible-services` | S3-compatible services | `<WebHost>` `<Scheme>` |
 | `04-foothold/saltstack` | SaltStack | `<TargetIP>` `<LHOST>` |
 | `04-foothold/shells` | Reverse shells and upgrades | `<LPORT>` `<LHOST>` `<TargetIP>` |
@@ -178,13 +186,21 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `06-privesc/linux/sudo` | Linux privesc: sudo | `<Username>` `<LPORT>` `<LHOST>` |
 | `06-privesc/linux/suid` | Linux privesc: SUID and capabilities | `<LHOST>` `<LPORT>` |
 | `06-privesc/linux/writable-files` | Linux privesc: writable system files | `<Username>` |
+| `06-privesc/windows/access-tokens` | Windows access tokens and named pipes | nothing |
+| `06-privesc/windows/advanced-persistence` | Advanced Windows persistence | nothing |
 | `06-privesc/windows/always-install-elevated` | Windows privesc: AlwaysInstallElevated | `<LHOST>` `<LPORT>` `<Username>` |
 | `06-privesc/windows/backup-looting` | Windows privesc: backup software (Veeam) | `<TargetIP>` `<Username>` `<Password>` `<Share>` |
+| `06-privesc/windows/driver-research` | Windows driver vulnerability research | nothing |
+| `06-privesc/windows/edr-telemetry` | EDR telemetry and application-control research | nothing |
 | `06-privesc/windows/hivenightmare` | Windows privesc: HiveNightmare | nothing |
 | `06-privesc/windows/keepass` | Windows privesc: KeePass | `<File>` |
+| `06-privesc/windows/kernel-edr` | Kernel EDR components and callback research | nothing |
+| `06-privesc/windows/lsass-protections` | LSASS protections and credential-access decisions | nothing |
+| `06-privesc/windows/persistence-research` | Persistence and COM research with ProcMon | nothing |
 | `06-privesc/windows/potatoes` | Windows privesc: SeImpersonate and potatoes | `<LHOST>` `<LPORT>` `<Username>` `<TargetIP>` |
 | `06-privesc/windows/print-spooler` | Windows privesc: print spooler | `<TargetIP>` `<Username>` `<Password>` `<LHOST>` `<LPORT>` `<Domain>` |
 | `06-privesc/windows/privileged-groups` | Windows privesc: privileged groups and rights | `<TargetIP>` `<Hash>` `<DCIP>` `<Username>` `<LHOST>` `<LPORT>` `<Hostname>` `<Domain>` `<Password>` |
+| `06-privesc/windows/process-injection` | Process injection and reflective loading | nothing |
 | `06-privesc/windows/remote-manager-loot` | Windows privesc: remote manager credentials | `<File>` |
 | `06-privesc/windows/restricted-sessions` | Windows privesc: restricted sessions | `<Domain>` `<Username>` `<Hostname>` |
 | `06-privesc/windows/runas` | Windows privesc: running as another user | `<Username>` `<TargetIP>` `<Password>` `<Domain>` `<LPORT>` `<LHOST>` `<TargetUser>` |
@@ -201,21 +217,27 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `07-ad/adcs` | ADCS | `<DCIP>` `<Hash>` `<Username>` `<Domain>` `<Password>` `<CA>` `<Template>` `<DomainSID>` `<TargetIP>` `<TargetUser>` |
 | `07-ad/asrep` | AS-REP roasting | `<DCIP>` `<Domain>` `<TargetUser>` `<Username>` `<Password>` `<Hash>` |
 | `07-ad/coercion` | Coercion | `<TargetIP>` `<Username>` `<Password>` `<Domain>` `<LHOST>` |
+| `07-ad/com-dcom` | COM and DCOM research and activation | nothing |
 | `07-ad/dcsync` | DCSync | `<DCIP>` `<BaseDN>` `<Domain>` `<Username>` `<Password>` `<Hash>` `<TargetUser>` |
 | `07-ad/delegation` | AD delegation | `<DCIP>` `<DCHost>` `<Domain>` `<Username>` `<Password>` `<Hostname>` `<Hash>` `<Computer>` |
 | `07-ad/domain-enum` | AD enumeration | `<DCIP>` `<DCHost>` `<Domain>` `<Username>` `<Password>` `<Hash>` |
 | `07-ad/dpapi` | DPAPI | `<TargetUser>` `<Password>` `<Hash>` `<Username>` `<DCHost>` `<Hostname>` `<Domain>` `<TargetIP>` |
+| `07-ad/entra-id` | Entra ID identity and device workflows | nothing |
 | `07-ad/forest-trusts` | AD forest trusts | `<Username>` `<Password>` `<Domain>` `<Hash>` `<DCHost>` |
 | `07-ad/gmsa` | gMSA abuse | `<DCIP>` `<Username>` `<Password>` `<Domain>` `<TargetUser>` |
 | `07-ad/golden-silver` | Forging Kerberos tickets | `<DCIP>` `<Domain>` `<Username>` `<Password>` `<DomainSID>` `<Hostname>` `<DCHost>` |
 | `07-ad/gpo-abuse` | GPO abuse | `<DCIP>` `<Domain>` `<Username>` `<Password>` `<Hash>` |
+| `07-ad/intune` | Intune managed-endpoint operations | nothing |
 | `07-ad/kerberoasting` | Kerberoasting | `<DCIP>` `<Domain>` `<Username>` `<Password>` `<Hash>` `<TargetUser>` |
 | `07-ad/laps` | LAPS abuse | `<DCIP>` `<Username>` `<Password>` `<Hostname>` `<TargetIP>` `<Domain>` |
 | `07-ad/lateral-movement` | AD lateral movement | `<DCIP>` `<DCHost>` `<Subnet>` `<CIDR>` `<Username>` `<Password>` `<Hash>` `<TargetIP>` `<Domain>` `<LHOST>` `<LPORT>` `<Hostname>` |
 | `07-ad/machine-account-abuse` | Machine account abuse | `<DCIP>` `<Username>` `<Password>` `<Domain>` |
 | `07-ad/mssql-impersonation` | MSSQL impersonation and links | `<Domain>` `<Username>` `<Password>` `<TargetIP>` `<TargetUser>` `<LHOST>` |
 | `07-ad/ntlm-relay` | NTLM relay | `<Subnet>` `<CIDR>` `<DCIP>` `<TargetIP>` `<Domain>` `<Username>` `<Password>` `<LHOST>` `<Hostname>` |
+| `07-ad/pkinit` | PKINIT, Pass-the-Cert and certificate identity | `<DCIP>` `<Domain>` |
+| `07-ad/relay-over-c2` | Relaying over C2 and Kerberos relay considerations | nothing |
 | `07-ad/responder` | Responder and NTLM relay | `<LHOST>` `<Param>` `<TargetIP>` `<Username>` `<Password>` `<Share>` `<Subnet>` `<CIDR>` `<Domain>` `<TargetUser>` `<DCIP>` |
+| `07-ad/sccm-advanced` | Advanced Configuration Manager operations | `<Username>` `<Password>` `<Domain>` `<DCIP>` `<Computer>` `<Hash>` |
 | `07-ad/sccm-wsus` | SCCM and WSUS | `<DCIP>` `<Username>` `<Password>` `<Domain>` `<TargetIP>` `<Computer>` `<LHOST>` `<Hostname>` |
 | `07-ad/shadow-credentials` | Shadow credentials | `<DCIP>` `<Username>` `<Domain>` `<Password>` `<TargetUser>` |
 | `07-ad/sidhistory-adminsdholder` | SID history and AdminSDHolder | `<TargetUser>` `<Domain>` `<DomainSID>` `<Username>` `<BaseDN>` |
@@ -225,9 +247,8 @@ pwn-broker's `search` skips a playbook's run block, and any line of a playbook t
 | `08-pivoting/port-forwarding` | Port forwarding on Windows | `<LHOST>` `<LPORT>` `<InternalIP>` `<Port>` `<Username>` `<Password>` `<PivotIP>` `<Subnet>` `<CIDR>` `<PivotInternalIP>` `<TargetIP>` |
 | `08-pivoting/socat` | socat relays | `<LPORT>` `<InternalIP>` `<Port>` `<PivotIP>` `<LHOST>` `<Subnet>` `<CIDR>` `<PivotInternalIP>` |
 | `08-pivoting/ssh-tunnels` | SSH tunnels | `<LPORT>` `<InternalIP>` `<Port>` `<Username>` `<PivotIP>` `<Password>` `<Subnet>` `<CIDR>` `<LHOST>` `<TargetUser>` |
+| `09-bof/beacon-object-files` | Beacon Object File development | nothing |
 | `09-bof/bof` | Buffer overflow | `<TargetIP>` `<Port>` `<Offset>` `<LHOST>` `<LPORT>` `<JmpAddress>` |
-
-The folders go by phase, with OS folders where they help. `:Pb` finds a playbook by its file name wherever it sits, so each name is used once in the whole tree. Every placeholder, and what it stands for, is in [`placeholders.toml`](../placeholders.toml).
 
 ## How a release is made
 
