@@ -2,7 +2,7 @@
 
 ## v2026.12.18
 
-- Twenty-three new playbooks for advanced operations: resilient infrastructure; DLL sideloading; ClickOnce/AppDomainManager; HTML/WebAssembly delivery; phishing operations; covert LDAP; LSASS protections; relay over C2; COM/DCOM; process injection; access tokens; EDR telemetry; advanced persistence; Entra ID; Intune; advanced SCCM; PKINIT; CI/CD; .NET tradecraft; Beacon Object Files; persistence research; kernel EDR; and driver research.
+- Twenty-three new playbooks: resilient infrastructure; DLL sideloading; ClickOnce/AppDomainManager; HTML/WebAssembly delivery; phishing operations; covert LDAP; LSASS protections; relay over C2; COM/DCOM; process injection; access tokens; EDR telemetry; advanced persistence; Entra ID; Intune; advanced SCCM; PKINIT; CI/CD; .NET tradecraft; Beacon Object Files; persistence research; kernel EDR; and driver research.
 - These add infrastructure, payload, identity, engineering and kernel workflows without duplicating the existing Havoc, ticket, relay, ADCS, SCCM and kernel playbooks.
 
 ## v2026.12.04
