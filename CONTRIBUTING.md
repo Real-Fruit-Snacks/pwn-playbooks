@@ -78,7 +78,7 @@ python build.py check
 python -m pytest -q
 ```
 
-The tests need Python 3.11 or later and pytest. The vim tests run when `vim` is on the PATH, and CI always has it.
+The tests need Python 3.11 or later and pytest. The vim tests run when `vim` is on the PATH, and CI always has it. CI also runs `ruff check .` with the rules in `pyproject.toml`, which look for faults, not style; `uvx ruff@0.17.8 check .` runs the same version.
 
 ## Cutting a release
 
