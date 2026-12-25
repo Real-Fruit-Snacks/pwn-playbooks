@@ -87,4 +87,4 @@ The tests need Python 3.11 or later and pytest. The vim tests run when `vim` is 
 3. Tag `main` with `v<YYYY.MM.DD>` and push the tag. CI refuses a tag that is not on `main`, then checks, builds and publishes `playbooks-<version>.zip` and `SHA256SUMS.txt`. The SHA-256 matches the dry run's, since the same tree builds the same bytes.
 4. A second release on the same day is `v<YYYY.MM.DD>.1`, then `.2`.
 
-A published release is never changed. pwn-shop then pins the new zip in its `playbooks` recipe and publishes the package that `tool install playbooks` gets.
+A published release is never changed. A tag that already has a release, published or draft, stops the workflow before it publishes; if an unfinished run left a draft, delete it by the id the run names, then rerun. pwn-shop then pins the new zip in its `playbooks` recipe and publishes the package that `tool install playbooks` gets.
