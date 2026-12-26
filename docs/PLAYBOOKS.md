@@ -6,6 +6,12 @@ Complete workflow, Kali dependencies, vim run-block guide, full catalog of all 1
 
 Each release is one zip, `playbooks-<version>.zip`, with a `SHA256SUMS.txt` beside it, on the [releases page](https://github.com/Real-Fruit-Snacks/pwn-playbooks/releases). The zip holds `LICENSE` and `playbooks/`, the playbooks built in the folders listed below.
 
+Releases after `v2026.12.18` are attested: GitHub keeps a signed statement that this repository's `release` workflow made the zip. The [GitHub CLI](https://cli.github.com/) checks a download against it:
+
+```sh
+gh attestation verify playbooks-<version>.zip --repo Real-Fruit-Snacks/pwn-playbooks
+```
+
 In pwn-broker 0.1.14 or later, they install like any tool, from [pwn-shop](https://github.com/Real-Fruit-Snacks/pwn-shop)'s package `playbooks`:
 
 ```text

@@ -10,12 +10,13 @@ name: release
 # its SHA-256 recorded, as a job output, before anything unpinned is installed (vim, pytest); the
 # notes are set aside with it, with their SHA-256 recorded too. The publish job has write access,
 # runs none of the repository's code, and refuses any file that does not have its recorded
-# SHA-256. A tag that already has a release fails: a published release is never changed. A tag
-# on a commit that is not on main fails before anything is built: a release is cut from main.
+# SHA-256. Before it publishes, it has GitHub sign a statement that this workflow made the zip. A
+# tag that already has a release fails: a published release is never changed. A tag on a commit
+# that is not on main fails before anything is built: a release is cut from main.
 #
 # Run by hand (workflow_dispatch) with a version, from any ref, it is a dry run: both jobs run
-# every step, and only the step that publishes is skipped. The same tree builds the same bytes, so
-# the dry run's SHA-256 is the one the tag will publish.
+# every step, and only the steps that sign and publish are skipped. The same tree builds the same
+# bytes, so the dry run's SHA-256 is the one the tag will publish.
 on:
   push:
     tags: ['v*']
@@ -136,10 +137,13 @@ jobs:
           path: ${{ runner.temp }}/release-upload/
 
   publish:
+    # id-token and attestations are for the attestation alone
     needs: build
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -194,6 +198,14 @@ jobs:
             exit 1
           fi
           echo "ok    $GITHUB_REF_NAME has no release yet"
+      - name: Attest the zip
+        # a signed statement that this workflow, at this commit, made the zip, kept by GitHub:
+        # `gh attestation verify` finds it by the file's SHA-256. Made before the release, so no
+        # published zip is without one.
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/release-files/playbooks-${{ needs.build.outputs.version }}.zip
       - name: Publish
         if: github.event_name == 'push' && github.ref_type == 'tag'
         env:
