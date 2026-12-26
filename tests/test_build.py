@@ -163,6 +163,16 @@ def test_build_needs_a_licence(tree, tmp_path, capsys):
     assert "LICENSE: missing" in capsys.readouterr().out
 
 
+def test_build_needs_every_licence_a_playbook_names(tree, tmp_path, capsys):
+    repo = tree({"02-enum/smb.md": SMB + "Under GPL-3.0 (LICENSE-GPL-3.0)\n"})
+    with pytest.raises(SystemExit):
+        build.build(repo, "2026.11.20", tmp_path / "out")
+    assert "LICENSE-GPL-3.0: missing" in capsys.readouterr().out
+    (repo / "LICENSE-GPL-3.0").write_bytes(b"gpl\n")
+    with zipfile.ZipFile(build.build(repo, "2026.11.20", tmp_path / "out")) as z:
+        assert z.read("LICENSE-GPL-3.0") == b"gpl\n"
+
+
 def test_main_build(tree, tmp_path, capsys):
     repo = tree({"02-enum/smb.md": SMB})
     out = tmp_path / "out"

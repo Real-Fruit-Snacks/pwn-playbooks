@@ -319,6 +319,11 @@ def _plural(n: int) -> str:
 LICENCES = ("LICENSE", "LICENSE-GPL-3.0")
 
 
+def _needs(repo: Path, licence: str) -> bool:
+    """Whether the zip has to hold this licence: its own, or one that a playbook names."""
+    return licence == LICENCES[0] or any(licence.encode() in file.read_bytes() for file in playbook_files(repo)[0])
+
+
 def _entries(repo: Path, version: str) -> list[tuple[str, bytes]]:
     names, _ = load_placeholders(repo / "placeholders.toml")
     files, _ = playbook_files(repo)
@@ -338,8 +343,7 @@ def build(repo: Path, version: str, out: Path) -> Path:
     found = []
     if not valid_version(version):
         found.append(Problem("version", 0, f"{version!r} is not {VERSION_RULE}"))
-    if not (repo / "LICENSE").is_file():
-        found.append(Problem("LICENSE", 0, "missing"))
+    found += [Problem(name, 0, "missing") for name in LICENCES if _needs(repo, name) and not (repo / name).is_file()]
     found += check_tree(repo)
     if found:
         for problem in found:
