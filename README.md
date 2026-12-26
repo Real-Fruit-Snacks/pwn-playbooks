@@ -45,4 +45,4 @@ A screenshot with sample data is usually enough.
 
 ## Licence
 
-Playbooks and docs are [CC BY 4.0](LICENSE). `build.py`, tests, `docs/art/`, and page scripts/styles are [MIT](LICENSE-CODE). The PowerShell one-liner in the shells playbook is [Nishang](https://github.com/samratashok/nishang)'s, under [GPL-3.0](LICENSE-GPL-3.0).
+Playbooks and docs are [CC BY 4.0](LICENSE). `build.py`, tests, `docs/art/`, and page scripts/styles are [MIT](LICENSE-CODE). The PowerShell one-liner in the shells playbook is [Nishang](https://github.com/samratashok/nishang)'s, under [GPL-3.0](LICENSE-GPL-3.0). The page's fonts use the [SIL Open Font License](docs/fonts/OFL.txt).
