@@ -57,10 +57,11 @@ def test_the_zip_is_attested_before_it_is_published():
     assert publish.index("- name: Check the files against the build") < attest
     assert attest < publish.index("- name: Publish\n") < publish.index('gh release create "$GITHUB_REF_NAME"')
     # a dry run signs nothing, and neither does a tag that has a release already
-    only_a_tag = "        if: github.event_name == 'push' && github.ref_type == 'tag'\n"
+    # (each of the three steps has this condition and no other, so none runs after one that failed)
     check = publish[publish.index("- name: No release has this tag yet"):publish.index("- name: Attest the zip")]
-    assert only_a_tag in check and only_a_tag in publish[publish.index("- name: Attest the zip"):attest]
-    assert 'if [ -s "$RUNNER_TEMP/same-tag.txt" ]; then' in check and "            exit 1\n          fi\n" in check
+    for step in (check, publish[publish.index("- name: Attest the zip"):attest], publish[publish.index("- name: Publish\n"):publish.index("- name: Dry run")]):
+        assert re.findall(r"^ +if: .*", step, re.M) == ["        if: github.event_name == 'push' && github.ref_type == 'tag'"]
+    assert '\n          if [ -s "$RUNNER_TEMP/same-tag.txt" ]; then\n' in check and "            exit 1\n          fi\n" in check
     assert "continue-on-error" not in publish
     zip_name = "/release-files/playbooks-${{ needs.build.outputs.version }}.zip\n"
     assert f"subject-path: ${{{{ runner.temp }}}}{zip_name}" in publish[attest:]
