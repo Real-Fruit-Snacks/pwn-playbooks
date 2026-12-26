@@ -31,14 +31,14 @@ Use [pwn-term](https://real-fruit-snacks.github.io/pwn-term/#downloads) for side
 
 - [Project Page (pwn handbook)](https://real-fruit-snacks.github.io/pwn-playbooks/)
 - [Usage, Kali Dependencies, Vim Run Block & All 166 Playbooks](docs/PLAYBOOKS.md)
-- [Placeholder Reference](placeholders.toml) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- [Placeholder Reference](placeholders.toml) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](https://github.com/Real-Fruit-Snacks/pwn-playbooks/security/policy)
 - [Issues](https://github.com/Real-Fruit-Snacks/pwn-playbooks/issues): questions and bug reports
 
 ## Reporting an issue
 
 Keep personal details and private system names out of public reports.
 Check screenshots for account details before sharing them.
-Use the [security policy](SECURITY.md) for sensitive reports.
+Use the [security policy](https://github.com/Real-Fruit-Snacks/pwn-playbooks/security/policy) for sensitive reports.
 
 For layout problems, include the operating system, browser and display scale.
 A screenshot with sample data is usually enough.
