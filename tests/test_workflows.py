@@ -45,3 +45,16 @@ def test_the_release_workflow_holds_a_tag_against_main():
     check = text.index("git merge-base --is-ancestor HEAD origin/main")
     assert "fetch-depth: 0" in text[:check]
     assert check < text.index("python build.py build")
+
+
+def test_the_zip_is_attested_before_it_is_published():
+    text = (REPO / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+    build, publish = text.split("\n  publish:\n")
+    # only the job that runs none of the repository's code may sign
+    assert "id-token: write" not in build and "attestations: write" not in build
+    assert "id-token: write" in publish and "attestations: write" in publish
+    attest = publish.index("uses: actions/attest@")
+    assert publish.index("- name: Check the files against the build") < attest
+    assert attest < publish.index("- name: Publish\n") < publish.index('gh release create "$GITHUB_REF_NAME"')
+    zip_name = "/release-files/playbooks-${{ needs.build.outputs.version }}.zip\n"
+    assert f"subject-path: ${{{{ runner.temp }}}}{zip_name}" in publish[attest:]
