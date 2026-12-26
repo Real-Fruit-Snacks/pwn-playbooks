@@ -4,7 +4,7 @@ import zipfile
 
 import pytest
 
-from conftest import SMB
+from conftest import REPO, SMB
 
 import build
 
@@ -87,6 +87,14 @@ def test_zip_layout(tree, tmp_path):
         assert z.read("playbooks/02-enum/smb.md").decode() == SMB_BUILT
         assert z.read("playbooks/01-checklists/web.md").decode() == WEB
         assert z.read("LICENSE") == b"licence text\n"
+
+
+def test_the_zip_has_the_gpl_for_the_command_that_is_under_it(tmp_path):
+    path = build.build(REPO, "2026.11.20", tmp_path / "out")
+    with zipfile.ZipFile(path) as z:
+        assert "LICENSE-GPL-3.0" in z.read("playbooks/04-foothold/shells.md").decode()
+        assert z.read("LICENSE-GPL-3.0") == (REPO / "LICENSE-GPL-3.0").read_bytes()
+        assert b"Version 3, 29 June 2007" in z.read("LICENSE-GPL-3.0")
 
 
 def test_zip_is_deterministic(tree, tmp_path):

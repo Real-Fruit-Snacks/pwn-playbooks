@@ -315,10 +315,14 @@ def _plural(n: int) -> str:
     return f"{n} playbook{'' if n == 1 else 's'}"
 
 
+# CC BY 4.0 for the playbooks, and the terms of the one command in them that is Nishang's.
+LICENCES = ("LICENSE", "LICENSE-GPL-3.0")
+
+
 def _entries(repo: Path, version: str) -> list[tuple[str, bytes]]:
     names, _ = load_placeholders(repo / "placeholders.toml")
     files, _ = playbook_files(repo)
-    entries = [("LICENSE", (repo / "LICENSE").read_bytes())]
+    entries = [(name, (repo / name).read_bytes()) for name in LICENCES if (repo / name).is_file()]
     for file in files:
         rel = file.relative_to(repo / "playbooks").with_suffix("").as_posix()
         source, _ = parse_source(file.read_text(encoding="utf-8"), rel)
