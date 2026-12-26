@@ -4,7 +4,7 @@ Complete workflow, Kali dependencies, vim run-block guide, full catalog of all 1
 
 ## Getting them
 
-Each release is one zip, `playbooks-<version>.zip`, with a `SHA256SUMS.txt` beside it, on the [releases page](https://github.com/Real-Fruit-Snacks/pwn-playbooks/releases). The zip holds `LICENSE` and `playbooks/`, the playbooks built in the folders listed below.
+Each release is one zip, `playbooks-<version>.zip`, with a `SHA256SUMS.txt` beside it, on the [releases page](https://github.com/Real-Fruit-Snacks/pwn-playbooks/releases). The zip holds `LICENSE`, `LICENSE-GPL-3.0` for the one command that is [Nishang](https://github.com/samratashok/nishang)'s, and `playbooks/`, the playbooks built in the folders listed below.
 
 Releases after `v2026.12.18` are attested: GitHub keeps a signed statement that this repository's `release` workflow made the zip. The [GitHub CLI](https://cli.github.com/) checks a download against it:
 
