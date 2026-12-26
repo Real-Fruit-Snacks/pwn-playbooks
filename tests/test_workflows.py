@@ -61,7 +61,8 @@ def test_the_zip_is_attested_before_it_is_published():
     check = publish[publish.index("- name: No release has this tag yet"):publish.index("- name: Attest the zip")]
     for step in (check, publish[publish.index("- name: Attest the zip"):attest], publish[publish.index("- name: Publish\n"):publish.index("- name: Dry run")]):
         assert re.findall(r"^ +if: .*", step, re.M) == ["        if: github.event_name == 'push' && github.ref_type == 'tag'"]
-    assert "'.[] | [.id, .draft, .tag_name] | @tsv'" in check and "'$3 == tag { print $1, " in check
+    assert "gh api --paginate " in check and "'.[] | [.id, .draft, .tag_name] | @tsv'" in check
+    assert """ -v tag="$GITHUB_REF_NAME" '$3 == tag { print $1, ($2 == "true" ? "a draft" : "published") }' """ in check
     assert '\n          if [ -s "$RUNNER_TEMP/same-tag.txt" ]; then\n' in check and "            exit 1\n          fi\n" in check
     assert "continue-on-error" not in publish
     zip_name = "/release-files/playbooks-${{ needs.build.outputs.version }}.zip\n"
