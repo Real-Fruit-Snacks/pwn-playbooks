@@ -1,5 +1,12 @@
 # Changelog
 
+## v2026.12.28
+
+- The zip now holds the GPL-3.0 text (`LICENSE-GPL-3.0`). The PowerShell one-liner in `04-foothold/shells` is Nishang's and is under that licence. The playbook names its author and what was changed.
+- `build.py` stops when a licence that a playbook names is missing.
+- GitHub now attests the release zip. `docs/PLAYBOOKS.md` shows how to check a download.
+- The commands in the other playbooks are the same as in v2026.12.18.
+
 ## v2026.12.18
 
 - Twenty-three new playbooks: resilient infrastructure; DLL sideloading; ClickOnce/AppDomainManager; HTML/WebAssembly delivery; phishing operations; covert LDAP; LSASS protections; relay over C2; COM/DCOM; process injection; access tokens; EDR telemetry; advanced persistence; Entra ID; Intune; advanced SCCM; PKINIT; CI/CD; .NET tradecraft; Beacon Object Files; persistence research; kernel EDR; and driver research.

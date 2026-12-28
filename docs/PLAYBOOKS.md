@@ -17,7 +17,7 @@ In pwn-broker 0.1.14 or later, they install like any tool, from [pwn-shop](https
 ```text
 forest/dc01 > tool install playbooks
 
-  ok    playbooks 2026.12.18 installed (166 playbooks)
+  ok    playbooks 2026.12.28 installed (166 playbooks)
   read  :Pb <name>      in the note window
   list  playbook list   at the prompt
 ```
@@ -48,7 +48,7 @@ A playbook in the note, here the SMB one cut short, reads:
 
 ```text
 ##########@@@@@@@@@@
-Playbook: SMB enumeration   02-enum/smb   2026.12.18
+Playbook: SMB enumeration   02-enum/smb   2026.12.28
 my
 /^\%>'yEND OF smb PLAYBOOK$
 mz

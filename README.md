@@ -11,7 +11,7 @@ Playbooks for pwn-broker: read into the note, fill in, run
 
 ```text
 forest/dc01 > tool install playbooks
-  ok    playbooks 2026.12.18 installed (166 playbooks)
+  ok    playbooks 2026.12.28 installed (166 playbooks)
   read  :Pb <name>      in the note window
   list  playbook list   at the prompt
 ```
